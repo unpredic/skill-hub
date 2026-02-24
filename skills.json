@@ -1,5 +1,15 @@
 [
   {
+    "id": "skill-1771916249020-ia23ztfbm",
+    "gitLabUrl": "https://github.com/nageoffer/ragent",
+    "title": "ragent",
+    "description": "No description provided.",
+    "targetApps": [],
+    "uploader": "InnerNetUser",
+    "iconName": "Package",
+    "downloads": 0
+  },
+  {
     "id": "skill-local-1771913545668-jixn8r77a",
     "title": "notebooklm-py",
     "description": "No description provided.",

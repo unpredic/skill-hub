@@ -14,23 +14,48 @@ type OS = 'Windows' | 'Linux';
 const TARGET_APPS = ['Claude Code', 'Cline', 'OpenCode'];
 
 export default function SkillDetailModal({ skill, onClose }: SkillDetailModalProps) {
+    type Scope = 'Global' | 'Project';
+
     const [os, setOs] = useState<OS>('Windows');
     const [targetApp, setTargetApp] = useState<string>(TARGET_APPS[0]);
+    const [scope, setScope] = useState<Scope>('Project');
     const [copied, setCopied] = useState(false);
 
     if (!skill) return null;
 
     // Paths Configuration
-    const getPath = (app: string, osType: OS) => {
+    const getPath = (app: string, osType: OS, installScope: Scope) => {
         switch (app) {
             case 'Claude Code':
-                return osType === 'Linux' ? '~/.claude/skills/' : '%USERPROFILE%\\.claude\\skills\\';
+                if (installScope === 'Global') {
+                    return osType === 'Linux'
+                        ? '~/.claude/skills/'
+                        : '%USERPROFILE%\\.claude\\skills\\';
+                } else {
+                    return osType === 'Linux'
+                        ? './.claude/skills/'
+                        : '.\\.claude\\skills\\';
+                }
             case 'Cline':
-                return osType === 'Linux'
-                    ? '~/Documents/Cline/skills/'
-                    : '%AppData%\\Code\\User\\globalStorage\\saoudrizwan.claude-dev\\settings\\';
+                if (installScope === 'Global') {
+                    return osType === 'Linux'
+                        ? '~/.cline/skills/'
+                        : '%USERPROFILE%\\.cline\\skills\\';
+                } else {
+                    return osType === 'Linux'
+                        ? './.cline/skills/'
+                        : '.\\.cline\\skills\\';
+                }
             case 'OpenCode':
-                return './custom_skills/';
+                if (installScope === 'Global') {
+                    return osType === 'Linux'
+                        ? '~/.config/opencode/skills/'
+                        : '%USERPROFILE%\\.config\\opencode\\skills\\';
+                } else {
+                    return osType === 'Linux'
+                        ? './.opencode/skills/'
+                        : '.\\.opencode\\skills\\';
+                }
             default:
                 return './custom_skills/';
         }
@@ -42,7 +67,7 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
     };
 
     const generateCommand = () => {
-        const path = getPath(targetApp, os);
+        const path = getPath(targetApp, os, scope);
         const repoName = getRepoName(skill.gitLabUrl);
 
         // Check if path already ends with slash to avoid double slash
@@ -115,20 +140,37 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
                             </div>
                         </div>
 
-                        {/* Target App Selection */}
-                        <div className="space-y-3">
-                            <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                                目标软件
-                            </label>
-                            <select
-                                value={targetApp}
-                                onChange={(e) => setTargetApp(e.target.value)}
-                                className="w-full h-11 px-4 py-2 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm rounded-xl focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100 outline-none transition-all"
-                            >
-                                {TARGET_APPS.map(app => (
-                                    <option key={app} value={app}>{app}</option>
-                                ))}
-                            </select>
+                        {/* Target App & Scope Selection */}
+                        <div className="space-y-3 flex flex-col justify-end">
+                            <div className="flex gap-4">
+                                <div className="flex-1 space-y-3">
+                                    <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                                        目标软件
+                                    </label>
+                                    <select
+                                        value={targetApp}
+                                        onChange={(e) => setTargetApp(e.target.value)}
+                                        className="w-full h-11 px-4 py-2 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm rounded-xl focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100 outline-none transition-all"
+                                    >
+                                        {TARGET_APPS.map(app => (
+                                            <option key={app} value={app}>{app}</option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div className="flex-1 space-y-3">
+                                    <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                                        安装范围
+                                    </label>
+                                    <select
+                                        value={scope}
+                                        onChange={(e) => setScope(e.target.value as Scope)}
+                                        className="w-full h-11 px-4 py-2 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm rounded-xl focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100 outline-none transition-all"
+                                    >
+                                        <option value="Project">当前项目</option>
+                                        <option value="Global">全局</option>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
                     </div>
 

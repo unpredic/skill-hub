@@ -103,9 +103,6 @@ export default function SubmitSkillModal({ onClose, onSubmitSuccess }: SubmitSki
                             <Send size={20} className="text-zinc-500" />
                             提交新技能
                         </h2>
-                        <p className="text-sm text-zinc-500 mt-1">
-                            分享您的内网技能仓库
-                        </p>
                     </div>
                     <button
                         onClick={onClose}
