@@ -42,8 +42,8 @@ export default function SkillCard({
                 <div className="flex items-center gap-3">
                     {isSelectionMode && (
                         <div className={`w-5 h-5 rounded-full border flex items-center justify-center transition-colors ${isSelected
-                                ? 'bg-zinc-900 dark:bg-zinc-100 border-zinc-900 dark:border-zinc-100'
-                                : 'border-zinc-300 dark:border-zinc-700'
+                            ? 'bg-zinc-900 dark:bg-zinc-100 border-zinc-900 dark:border-zinc-100'
+                            : 'border-zinc-300 dark:border-zinc-700'
                             }`}>
                             {isSelected && <LucideIcons.Check size={12} className="text-white dark:text-zinc-900" />}
                         </div>
@@ -52,16 +52,7 @@ export default function SkillCard({
                         <IconComponent size={24} strokeWidth={1.5} />
                     </div>
                 </div>
-                <div className="flex flex-col items-end gap-1">
-                    <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-md">
-                        @{skill.uploader}
-                    </span>
-                    {skill.downloads !== undefined && (
-                        <span className="text-xs text-zinc-400 flex items-center gap-1">
-                            <LucideIcons.Download size={12} /> {skill.downloads}
-                        </span>
-                    )}
-                </div>
+
             </div>
 
             <Link

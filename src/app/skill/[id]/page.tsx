@@ -158,24 +158,12 @@ export default function SkillDetailPage() {
                             {skill.description}
                         </p>
 
-                        <div className="flex flex-wrap items-center gap-4 text-sm">
-                            <div className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-600 dark:text-zinc-300 font-medium">
-                                <Github size={16} />
-                                @{skill.uploader}
-                            </div>
-                            {skill.downloads !== undefined && (
-                                <div className="flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-600 dark:text-zinc-300 font-medium">
-                                    <Download size={16} />
-                                    {skill.downloads} 下载
-                                </div>
-                            )}
-                            <div className="flex items-center gap-2">
-                                {skill.targetApps.map(app => (
-                                    <span key={app} className="px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 rounded-md text-xs font-semibold">
-                                        {app}
-                                    </span>
-                                ))}
-                            </div>
+                        <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
+                            {skill.targetApps.map(app => (
+                                <span key={app} className="px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 rounded-md">
+                                    {app}
+                                </span>
+                            ))}
                         </div>
                     </div>
                 </div>

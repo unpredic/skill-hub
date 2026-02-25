@@ -119,53 +119,57 @@ export default function Home() {
       {/* Header */}
       <header className="sticky top-0 z-30 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between py-4 gap-4">
-            <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between py-4 gap-4">
+            {/* Left: Logo */}
+            <div className="flex items-center gap-3 shrink-0">
               <div className="w-8 h-8 bg-zinc-900 dark:bg-zinc-100 rounded-lg flex items-center justify-center">
                 <span className="text-white dark:text-zinc-900 font-bold text-lg">S</span>
               </div>
-              <h1 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 tracking-tight">Inner-Skill-Hub</h1>
+              <h1 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 tracking-tight hidden md:block">Inner-Skill-Hub</h1>
             </div>
 
-            <div className="flex items-center gap-3 flex-1 sm:max-w-md w-full justify-end">
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="relative flex-1 min-w-[200px]">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" size={18} />
-                  <input
-                    type="text"
-                    placeholder="搜索技能..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 bg-zinc-100 dark:bg-zinc-900 border-transparent focus:bg-white dark:focus:bg-zinc-950 border focus:border-zinc-300 dark:focus:border-zinc-700 text-sm md:text-base rounded-full text-zinc-900 dark:text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-white/10 transition-all"
-                  />
-                </div>
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
-                  <button
-                    onClick={() => setIsSelectionMode(!isSelectionMode)}
-                    className={`shrink-0 flex items-center justify-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors border ${isSelectionMode
-                      ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-transparent'
-                      : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800'
-                      }`}
-                  >
-                    <Settings2 size={16} />
-                    <span className="hidden sm:inline">{isSelectionMode ? '退出管理' : '管理技能'}</span>
-                  </button>
-                  <button
-                    onClick={() => setIsBatchSubmitModalOpen(true)}
-                    className="shrink-0 flex items-center justify-center gap-2 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 px-4 py-2 rounded-full text-sm font-medium transition-colors"
-                  >
-                    <Layers size={16} />
-                    <span className="hidden sm:inline">Submit Batch</span>
-                  </button>
-                  <button
-                    onClick={() => setIsSubmitModalOpen(true)}
-                    className="shrink-0 flex items-center justify-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-zinc-800 dark:hover:bg-zinc-100 shadow-sm active:scale-95"
-                  >
-                    <Plus size={16} />
-                    <span className="hidden sm:inline">Submit Skill</span>
-                  </button>
-                </div>
+            {/* Center: Search Bar */}
+            <div className="flex-1 max-w-xl px-2">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" size={18} />
+                <input
+                  type="text"
+                  placeholder="搜索技能..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2 bg-zinc-100 dark:bg-zinc-900 border-transparent focus:bg-white dark:focus:bg-zinc-950 border focus:border-zinc-300 dark:focus:border-zinc-700 text-sm md:text-base rounded-full text-zinc-900 dark:text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-white/10 transition-all"
+                />
               </div>
+            </div>
+
+            {/* Right: Actions */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => setIsSelectionMode(!isSelectionMode)}
+                className={`flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors border ${isSelectionMode
+                  ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-transparent'
+                  : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+                  }`}
+              >
+                <Settings2 size={16} />
+                <span className="hidden lg:inline">{isSelectionMode ? '退出管理' : '管理技能'}</span>
+              </button>
+              <button
+                onClick={() => setIsBatchSubmitModalOpen(true)}
+                className="flex items-center justify-center gap-2 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 px-3 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors"
+                title="Batch Submit"
+              >
+                <Layers size={16} />
+                <span className="hidden lg:inline">Submit Batch</span>
+              </button>
+              <button
+                onClick={() => setIsSubmitModalOpen(true)}
+                className="flex items-center justify-center gap-2 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 px-3 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors"
+                title="Submit Skill"
+              >
+                <Plus size={16} />
+                <span className="hidden lg:inline">Submit Skill</span>
+              </button>
             </div>
           </div>
         </div>
