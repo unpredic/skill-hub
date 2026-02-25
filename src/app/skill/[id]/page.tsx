@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { notFound, useParams, useRouter } from 'next/navigation';
 import { Skill } from '@/data/mockSkills';
-import { ArrowLeft, Terminal, Download, Github, Loader2, Trash2 } from 'lucide-react';
+import { ArrowLeft, Terminal, Github, Loader2, Trash2 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import * as LucideIcons from 'lucide-react';

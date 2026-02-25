@@ -84,7 +84,7 @@ export async function GET(
         for (const file of candidateFiles) {
             const filePath = path.join(basePath, file);
             if (fs.existsSync(filePath)) {
-                let content = fs.readFileSync(filePath, 'utf-8');
+                const content = fs.readFileSync(filePath, 'utf-8');
                 // 移除 YAML Frontmatter (开头处的 --- 到 --- 之间的内容)
                 readmeContent = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
                 break;
