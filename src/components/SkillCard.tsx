@@ -2,6 +2,7 @@
 
 import React from 'react';
 import * as LucideIcons from 'lucide-react';
+import Link from 'next/link';
 import { Skill } from '@/data/mockSkills';
 
 interface SkillCardProps {
@@ -16,7 +17,7 @@ export default function SkillCard({ skill, onInstallClick }: SkillCardProps) {
         : LucideIcons.Package;
 
     return (
-        <div className="flex flex-col h-full p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-sm hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300 group">
+        <Link href={`/skill/${skill.id}`} className="flex flex-col h-full p-5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-sm hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-300 group">
             <div className="flex items-start justify-between mb-4">
                 <div className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl text-zinc-900 dark:text-zinc-100 group-hover:scale-110 transition-transform duration-300">
                     <IconComponent size={24} strokeWidth={1.5} />
@@ -44,13 +45,16 @@ export default function SkillCard({ skill, onInstallClick }: SkillCardProps) {
 
             <div className="mt-auto">
                 <button
-                    onClick={() => onInstallClick(skill)}
+                    onClick={(e) => {
+                        e.preventDefault();
+                        onInstallClick(skill);
+                    }}
                     className="w-full py-2.5 flex items-center justify-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-xl font-medium text-sm hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-zinc-900 dark:focus:ring-white dark:focus:ring-offset-zinc-900"
                 >
                     <LucideIcons.Terminal size={16} />
                     Install
                 </button>
             </div>
-        </div>
+        </Link>
     );
 }

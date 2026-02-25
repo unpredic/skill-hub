@@ -7,7 +7,48 @@ export interface Skill {
     uploader: string;
     iconName?: string;
     downloads?: number;
+    readme?: string;
 }
+
+const defaultReadme = `
+# Overview
+
+This skill provides an automated solution for your development environment. It seamlessly integrates into your existing workflow, ensuring high-quality and consistent outputs.
+
+## Features
+
+- ⚡️ **High Performance**: Optimized for speed and low latency.
+- 🛠️ **Customizable**: Tweak the configurations to match your exact needs.
+- 📦 **Zero Dependencies**: Lightweight and easy to install.
+
+# Code
+
+Here's a quick example of how it operates under the hood:
+
+\`\`\`typescript
+import { AutomationSkill } from './skill';
+
+const skill = new AutomationSkill({
+  target: 'app',
+  mode: 'strict'
+});
+
+async function run() {
+  await skill.initialize();
+  const result = await skill.execute();
+  console.log('Result:', result);
+}
+
+run();
+\`\`\`
+
+# Installation Guide
+
+1. Click the **Install** button to copy the installation command.
+2. Open your terminal in your desired directory (Global or Project-specific).
+3. Paste and run the command.
+4. The skill will be ready to use in your target application.
+`;
 
 export const mockSkills: Skill[] = [
     {
@@ -18,7 +59,8 @@ export const mockSkills: Skill[] = [
         targetApps: ["Claude Code", "Cline"],
         uploader: "yuuki",
         iconName: "Code2",
-        downloads: 120
+        downloads: 120,
+        readme: defaultReadme
     },
     {
         id: "2",
@@ -28,7 +70,8 @@ export const mockSkills: Skill[] = [
         targetApps: ["Claude Code", "OpenCode"],
         uploader: "alex",
         iconName: "Database",
-        downloads: 85
+        downloads: 85,
+        readme: defaultReadme
     },
     {
         id: "3",
@@ -38,7 +81,8 @@ export const mockSkills: Skill[] = [
         targetApps: ["Cline", "OpenCode"],
         uploader: "devops-team",
         iconName: "Container",
-        downloads: 300
+        downloads: 300,
+        readme: defaultReadme
     },
     {
         id: "4",
@@ -48,6 +92,7 @@ export const mockSkills: Skill[] = [
         targetApps: ["Claude Code"],
         uploader: "sarah",
         iconName: "FileCode2",
-        downloads: 42
+        downloads: 42,
+        readme: defaultReadme
     }
 ];
