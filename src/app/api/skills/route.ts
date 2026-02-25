@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
-import { mockSkills, Skill } from '@/data/mockSkills';
+import { Skill } from '@/data/mockSkills';
 
 const SKILLS_FILE = path.join(process.cwd(), 'skills.json');
 
@@ -24,13 +24,7 @@ const saveSkills = (skills: Skill[]) => {
 
 export async function GET() {
     const stored = getStoredSkills();
-    // Ensure that mockSkills are also returned for preview purposes if requested, 
-    // but to prevent duplicates, we only return stored + mock if stored doesn't contain them.
-    // Actually, just returning stored followed by mock is fine for this demo.
-    const storedIds = new Set(stored.map(s => s.id));
-    const uniqueMocks = mockSkills.filter(s => !storedIds.has(s.id));
-
-    return NextResponse.json([...stored, ...uniqueMocks]);
+    return NextResponse.json(stored);
 }
 
 export async function POST(request: Request) {
@@ -54,7 +48,7 @@ export async function POST(request: Request) {
             id: `skill-${Date.now()}-${Math.random().toString(36).substring(2, 11)}`,
             gitLabUrl,
             title: finalTitle,
-            description: description || 'No description provided.',
+            description: description || gitLabUrl,
             targetApps,
             uploader: 'InnerNetUser', // In a real app, this comes from auth session
             iconName: 'Package', // Default icon

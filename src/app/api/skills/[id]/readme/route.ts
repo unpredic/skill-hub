@@ -1,0 +1,113 @@
+import { NextResponse } from 'next/server';
+import fs from 'fs';
+import path from 'path';
+import { exec } from 'child_process';
+import util from 'util';
+import { Skill } from '@/data/mockSkills';
+
+const execPromise = util.promisify(exec);
+const SKILLS_FILE = path.join(process.cwd(), 'skills.json');
+
+const getStoredSkills = (): Skill[] => {
+    if (!fs.existsSync(SKILLS_FILE)) {
+        return [];
+    }
+    try {
+        const data = fs.readFileSync(SKILLS_FILE, 'utf-8');
+        return JSON.parse(data);
+    } catch {
+        return [];
+    }
+};
+
+export async function GET(
+    request: Request,
+    { params }: { params: { id: string } }
+) {
+    const { id } = params;
+
+    // 1. 获取技能数据，得到 gitLabUrl
+    const allSkills = getStoredSkills();
+
+    // 我们在这里仅依靠全量已保存到 skills.json 里的真实技能
+
+    const skill = allSkills.find(s => s.id === id);
+
+    if (!skill) {
+        return NextResponse.json({ error: 'Skill not found' }, { status: 404 });
+    }
+
+    if (!skill.gitLabUrl) {
+        return NextResponse.json({ readme: null });
+    }
+
+    // 2. 准备永久缓存的专门克隆目录
+    const cacheBaseDir = path.join(process.cwd(), '.cloned_skills');
+    if (!fs.existsSync(cacheBaseDir)) {
+        fs.mkdirSync(cacheBaseDir, { recursive: true });
+    }
+
+    const tempDirName = id; // 直接用 id 做目录名进行持久化缓存
+    const tempDirPath = path.join(cacheBaseDir, tempDirName);
+    const gitOptions = {
+        timeout: 15000,
+        env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }
+    };
+
+    try {
+        if (fs.existsSync(tempDirPath) && fs.existsSync(path.join(tempDirPath, '.git'))) {
+            // 如果目录和 Git 仓库已存在，执行 git pull
+            const pullCommand = `git pull`;
+            await execPromise(pullCommand, {
+                cwd: tempDirPath,
+                ...gitOptions
+            });
+        } else {
+            // 如果不存在，执行浅克隆
+            // 但如果目录存在却不是一个 git 仓库（比如之前拉取失败残留），先清空
+            if (fs.existsSync(tempDirPath)) {
+                fs.rmSync(tempDirPath, { recursive: true, force: true });
+            }
+            const cloneCommand = `git clone --depth 1 ${skill.gitLabUrl} ${tempDirName}`;
+            await execPromise(cloneCommand, {
+                cwd: cacheBaseDir,
+                ...gitOptions
+            });
+        }
+
+        // 3. 寻找 Markdown 文档，优先级 SKILL.MD > skill.md > README.md > readme.md
+        const candidateFiles = ['SKILL.MD', 'skill.md', 'README.md', 'readme.md'];
+        let readmeContent = null;
+
+        for (const file of candidateFiles) {
+            const filePath = path.join(tempDirPath, file);
+            if (fs.existsSync(filePath)) {
+                readmeContent = fs.readFileSync(filePath, 'utf-8');
+                break;
+            }
+        }
+
+        // 4. (已移除) 原来在使用完毕后会清理临时目录，现在改为永久缓存。
+
+        return NextResponse.json({ readme: readmeContent });
+    } catch (error) {
+        console.error('Failed to pull or read repository for skill:', id, error);
+
+        // 克隆失败（可能是网络、无权限），由于我们想持久化缓存，这里只清理非完整的破损目录
+        // 如果 `.git` 尚未生成说明 clone 被打断，则予以删除以防下次卡死在 pull 阶段
+        if (fs.existsSync(tempDirPath) && !fs.existsSync(path.join(tempDirPath, '.git'))) {
+            try {
+                fs.rmSync(tempDirPath, { recursive: true, force: true });
+            } catch (cleanupError) {
+                console.error('Failed to clean up broken temp dir:', cleanupError);
+            }
+        }
+
+        // 容错返回 null 或者默认 readme
+        const fallbackReadme = skill.readme || null;
+        return NextResponse.json({
+            readme: fallbackReadme,
+            error: 'Failed to fetch external readme. Using fallback if available.'
+        });
+    }
+}

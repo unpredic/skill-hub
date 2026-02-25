@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { notFound, useParams, useRouter } from 'next/navigation';
-import { mockSkills, Skill } from '@/data/mockSkills';
-import { ArrowLeft, Terminal, Download, Github } from 'lucide-react';
+import { Skill } from '@/data/mockSkills';
+import { ArrowLeft, Terminal, Download, Github, Loader2, Trash2 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import * as LucideIcons from 'lucide-react';
@@ -13,18 +13,83 @@ export default function SkillDetailPage() {
     const params = useParams();
     const router = useRouter();
     const [skill, setSkill] = useState<Skill | null>(null);
+    const [readme, setReadme] = useState<string | null>(null);
+    const [isLoadingSkill, setIsLoadingSkill] = useState(true);
+    const [isLoadingReadme, setIsLoadingReadme] = useState(true);
     const [isInstallModalOpen, setIsInstallModalOpen] = useState(false);
+    const [isDeleting, setIsDeleting] = useState(false);
 
     useEffect(() => {
-        if (params.id) {
-            const foundSkill = mockSkills.find(s => s.id === params.id);
-            if (foundSkill) {
-                setSkill(foundSkill);
-            } else {
-                notFound();
+        if (!params.id) return;
+
+        const fetchSkillData = async () => {
+            setIsLoadingSkill(true);
+            try {
+                const res = await fetch(`/api/skills/${params.id}`);
+                if (!res.ok) {
+                    if (res.status === 404) notFound();
+                    throw new Error('Failed to fetch skill');
+                }
+                const data = await res.json();
+                setSkill(data);
+
+                // 初步得到数据后，再去触发稍微耗时的克隆拉取 Markdown
+                fetchReadmeData(params.id as string);
+            } catch (err) {
+                console.error(err);
+            } finally {
+                setIsLoadingSkill(false);
             }
-        }
+        };
+
+        const fetchReadmeData = async (id: string) => {
+            setIsLoadingReadme(true);
+            try {
+                const res = await fetch(`/api/skills/${id}/readme`);
+                if (res.ok) {
+                    const data = await res.json();
+                    setReadme(data.readme || null);
+                }
+            } catch (err) {
+                console.error('Failed to load readme', err);
+            } finally {
+                setIsLoadingReadme(false);
+            }
+        };
+
+        fetchSkillData();
     }, [params.id]);
+
+    const handleDelete = async () => {
+        if (!skill) return;
+
+        const confirmed = window.confirm(`您确定要永久删除技能 "${skill.title}" 吗？该操作不可逆。`);
+        if (!confirmed) return;
+
+        setIsDeleting(true);
+        try {
+            const res = await fetch(`/api/skills/${skill.id}`, {
+                method: 'DELETE',
+            });
+            if (!res.ok) {
+                throw new Error('Failed to delete skill');
+            }
+            alert('技能已成功删除！');
+            router.push('/');
+        } catch (err) {
+            console.error(err);
+            alert('删除过程中发生错误，请稍后再试。');
+            setIsDeleting(false);
+        }
+    };
+
+    if (isLoadingSkill) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950">
+                <Loader2 className="w-8 h-8 animate-spin text-zinc-500" />
+            </div>
+        );
+    }
 
     if (!skill) return null;
 
@@ -47,6 +112,25 @@ export default function SkillDetailPage() {
                         </button>
 
                         <div className="flex items-center gap-3">
+                            {skill.gitLabUrl && (
+                                <a
+                                    href={skill.gitLabUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 px-4 py-2 rounded-xl text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+                                >
+                                    <Github size={16} />
+                                    <span className="hidden sm:inline">View Repository</span>
+                                </a>
+                            )}
+                            <button
+                                onClick={handleDelete}
+                                disabled={isDeleting}
+                                className="flex items-center gap-2 bg-white dark:bg-zinc-900 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 px-4 py-2 rounded-xl text-sm font-medium hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                {isDeleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
+                                <span className="hidden sm:inline">{isDeleting ? '正在删除...' : '删除此技能'}</span>
+                            </button>
                             <button
                                 onClick={() => setIsInstallModalOpen(true)}
                                 className="flex items-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 rounded-xl text-sm font-medium hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors"
@@ -70,7 +154,7 @@ export default function SkillDetailPage() {
                         <h1 className="text-3xl font-bold text-zinc-900 dark:text-white mb-3">
                             {skill.title}
                         </h1>
-                        <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed max-w-2xl">
+                        <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed max-w-2xl break-all">
                             {skill.description}
                         </p>
 
@@ -97,16 +181,23 @@ export default function SkillDetailPage() {
                 </div>
 
                 {/* Markdown Readme */}
-                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 shadow-sm">
-                    <article className="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-blue-600 dark:prose-a:text-blue-400 hover:prose-a:text-blue-500 prose-img:rounded-xl">
-                        {skill.readme ? (
-                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                                {skill.readme}
-                            </ReactMarkdown>
-                        ) : (
-                            <p className="text-zinc-500 italic">暂无详细说明文档。</p>
-                        )}
-                    </article>
+                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 shadow-sm min-h-[300px] relative">
+                    {isLoadingReadme ? (
+                        <div className="absolute inset-0 flex flex-col items-center justify-center text-zinc-500 gap-4">
+                            <Loader2 className="w-8 h-8 animate-spin" />
+                            <p className="text-sm font-medium animate-pulse">正在从远端 Git 仓库动态拉取文档，请稍候...</p>
+                        </div>
+                    ) : (
+                        <article className="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-blue-600 dark:prose-a:text-blue-400 hover:prose-a:text-blue-500 prose-img:rounded-xl">
+                            {readme ? (
+                                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                    {readme}
+                                </ReactMarkdown>
+                            ) : (
+                                <p className="text-zinc-500 italic">该仓库暂无 README 或 SKILL.MD 说明文档。</p>
+                            )}
+                        </article>
+                    )}
                 </div>
             </main>
 
