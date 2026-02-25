@@ -16,7 +16,7 @@ const TARGET_APPS = ['Claude Code', 'Cline', 'OpenCode'];
 export default function SkillDetailModal({ skill, onClose }: SkillDetailModalProps) {
     type Scope = 'Global' | 'Project';
 
-    const [os, setOs] = useState<OS>('Windows');
+    const [os, setOs] = useState<OS>('Linux');
     const [targetApp, setTargetApp] = useState<string>(TARGET_APPS[0]);
     const [scope, setScope] = useState<Scope>('Project');
     const [copied, setCopied] = useState(false);
@@ -67,18 +67,40 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
     };
 
     const generateCommand = () => {
-        const path = getPath(targetApp, os, scope);
+        const installPath = getPath(targetApp, os, scope);
         const repoName = getRepoName(skill.gitLabUrl);
-
-        // Check if path already ends with slash to avoid double slash
         const isWin = os === 'Windows';
-        const cleanPath = path.endsWith('/') || path.endsWith('\\') ? path.slice(0, -1) : path;
+
+        // Final destination path for this specific skill
+        const cleanInstallPath = installPath.endsWith('/') || installPath.endsWith('\\') ? installPath.slice(0, -1) : installPath;
         const slash = isWin ? '\\' : '/';
+        const finalDest = `${cleanInstallPath}${slash}${repoName}`;
+
+        // Base git clone command
+        // If skill has a path (subfolder), we need special handling
+        const hasSubPath = skill.path && skill.path !== '/' && skill.path !== '.';
+
+        if (!hasSubPath) {
+            if (isWin) {
+                return `if not exist "${cleanInstallPath}" mkdir "${cleanInstallPath}" && git clone ${skill.gitLabUrl} "${finalDest}"`;
+            } else {
+                return `mkdir -p ${cleanInstallPath} && git clone ${skill.gitLabUrl} ${finalDest}`;
+            }
+        }
+
+        // Sub-path installation logic
+        const tempDir = `temp_skill_${Math.random().toString(36).substring(2, 7)}`;
+        const pathValue = skill.path || '';
+        const subPath = pathValue.startsWith('/') ? pathValue.slice(1) : pathValue;
+        const normalizedSubPath = isWin ? subPath.replace(/\//g, '\\') : subPath.replace(/\\/g, '/');
 
         if (isWin) {
-            return `if not exist "${cleanPath}" mkdir "${cleanPath}" && git clone ${skill.gitLabUrl} "${cleanPath}${slash}${repoName}"`;
+            // Windows CMD style: Clone to temp -> Create dest -> Copy subfolder content -> Remove temp
+            // Note: xcopy /E /I /Y ensures recursive copy and overwrites
+            return `git clone --depth 1 ${skill.gitLabUrl} ${tempDir} && if not exist "${cleanInstallPath}" mkdir "${cleanInstallPath}" && xcopy /E /I /Y "${tempDir}${slash}${normalizedSubPath}" "${finalDest}" && rd /s /q ${tempDir}`;
         } else {
-            return `mkdir -p ${cleanPath} && git clone ${skill.gitLabUrl} ${cleanPath}${slash}${repoName}`;
+            // Linux style: Clone to temp -> Create dest -> Copy subfolder content -> Remove temp
+            return `git clone --depth 1 ${skill.gitLabUrl} ${tempDir} && mkdir -p ${cleanInstallPath} && cp -r ${tempDir}/${normalizedSubPath} ${finalDest} && rm -rf ${tempDir}`;
         }
     };
 
