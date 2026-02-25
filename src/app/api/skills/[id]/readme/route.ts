@@ -75,14 +75,18 @@ export async function GET(
             });
         }
 
-        // 3. 寻找 Markdown 文档，优先级 SKILL.MD > skill.md > README.md > readme.md
-        const candidateFiles = ['SKILL.MD', 'skill.md', 'README.md', 'readme.md'];
+        // 3. 寻找 Markdown 文档。
+        // 如果 skill 对象中带有 path，则说明是从批量导入来的子技能，应直接去该相对目录寻找 SKILL.md
+        const basePath = skill.path ? path.join(tempDirPath, skill.path) : tempDirPath;
+        const candidateFiles = ['SKILL.MD', 'SKILL.md', 'skill.md', 'README.md', 'readme.md'];
         let readmeContent = null;
 
         for (const file of candidateFiles) {
-            const filePath = path.join(tempDirPath, file);
+            const filePath = path.join(basePath, file);
             if (fs.existsSync(filePath)) {
-                readmeContent = fs.readFileSync(filePath, 'utf-8');
+                let content = fs.readFileSync(filePath, 'utf-8');
+                // 移除 YAML Frontmatter (开头处的 --- 到 --- 之间的内容)
+                readmeContent = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
                 break;
             }
         }

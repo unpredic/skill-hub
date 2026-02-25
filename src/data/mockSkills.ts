@@ -8,6 +8,7 @@ export interface Skill {
     iconName?: string;
     downloads?: number;
     readme?: string;
+    path?: string; // The relative path inside the repository where the SKILL.md is located
 }
 
 export const mockSkills: Skill[] = [];

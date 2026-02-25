@@ -25,3 +25,24 @@ body {
     text-wrap: balance;
   }
 }
+
+/* Markdown Table Improvements */
+.prose table {
+  @apply w-full border-collapse my-6 text-sm;
+}
+
+.prose thead {
+  @apply bg-zinc-50 dark:bg-zinc-800/50;
+}
+
+.prose th {
+  @apply border border-zinc-200 dark:border-zinc-800 px-4 py-3 text-left font-bold text-zinc-900 dark:text-zinc-100;
+}
+
+.prose td {
+  @apply border border-zinc-200 dark:border-zinc-800 px-4 py-3 text-zinc-700 dark:text-zinc-300;
+}
+
+.prose tr:nth-child(even) {
+  @apply bg-zinc-50/50 dark:bg-zinc-900/30;
+}
