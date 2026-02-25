@@ -38,3 +38,8 @@ next-env.d.ts
 
 # cloned skills
 /.cloned_skills/
+
+# deploy packages
+/inner-skill-deploy/
+/*.zip
+/*.tar
