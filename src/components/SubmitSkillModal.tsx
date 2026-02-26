@@ -101,7 +101,7 @@ export default function SubmitSkillModal({ onClose, onSubmitSuccess }: SubmitSki
                     <div>
                         <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
                             <Send size={20} className="text-zinc-500" />
-                            提交新技能
+                            单个提交
                         </h2>
                     </div>
                     <button
@@ -200,7 +200,7 @@ export default function SubmitSkillModal({ onClose, onSubmitSuccess }: SubmitSki
                                     提交中...
                                 </>
                             ) : (
-                                '提交技能'
+                                '单个提交'
                             )}
                         </button>
                     </div>

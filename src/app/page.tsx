@@ -157,18 +157,18 @@ export default function Home() {
               <button
                 onClick={() => setIsBatchSubmitModalOpen(true)}
                 className="flex items-center justify-center gap-2 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 px-3 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors"
-                title="Batch Submit"
+                title="批量提交"
               >
                 <Layers size={16} />
-                <span className="hidden lg:inline">Submit Batch</span>
+                <span className="hidden lg:inline">批量提交</span>
               </button>
               <button
                 onClick={() => setIsSubmitModalOpen(true)}
                 className="flex items-center justify-center gap-2 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 px-3 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors"
-                title="Submit Skill"
+                title="单个提交"
               >
                 <Plus size={16} />
-                <span className="hidden lg:inline">Submit Skill</span>
+                <span className="hidden lg:inline">单个提交</span>
               </button>
             </div>
           </div>

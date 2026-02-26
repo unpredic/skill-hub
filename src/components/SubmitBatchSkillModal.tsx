@@ -147,7 +147,7 @@ export default function SubmitBatchSkillModal({ onClose, onSubmitSuccess }: Subm
                     <div>
                         <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
                             <Send size={20} className="text-zinc-500" />
-                            批量提交技能
+                            批量提交
                         </h2>
                     </div>
                     <button
@@ -285,7 +285,7 @@ export default function SubmitBatchSkillModal({ onClose, onSubmitSuccess }: Subm
                                     提交中...
                                 </>
                             ) : (
-                                `提交选中技能 (${detectedSkills.filter(s => s.selected).length})`
+                                `批量提交 (${detectedSkills.filter(s => s.selected).length})`
                             )}
                         </button>
                     )}
