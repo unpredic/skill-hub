@@ -205,8 +205,8 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
                             <CustomSelect
                                 label="安装范围"
                                 options={[
-                                    { value: 'Project', label: '当前项目' },
-                                    { value: 'Global', label: '全局' }
+                                    { value: 'Project', label: 'Project' },
+                                    { value: 'Global', label: 'Global' }
                                 ]}
                                 value={scope}
                                 onChange={(val) => setScope(val as Scope)}
