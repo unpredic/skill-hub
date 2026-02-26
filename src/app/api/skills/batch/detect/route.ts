@@ -62,7 +62,22 @@ export async function POST(request: Request) {
 
         // Clone the repository
         try {
-            await execPromise(`git clone ${url} "${tempDir}"`);
+            let cloneUrl = url;
+            const token = process.env.GITLAB_PRIVATE_TOKEN;
+
+            if (token && (url.includes('gitlab') || url.includes('git'))) {
+                // If it's an HTTP/HTTPS URL and doesn't already have credentials, inject the token
+                if (url.startsWith('http://') || url.startsWith('https://')) {
+                    const urlObj = new URL(url);
+                    if (!urlObj.username) {
+                        urlObj.username = 'oauth2';
+                        urlObj.password = token;
+                        cloneUrl = urlObj.toString();
+                    }
+                }
+            }
+
+            await execPromise(`git clone ${cloneUrl} "${tempDir}"`);
         } catch (execError) {
             console.error('Git clone failed:', execError);
             return NextResponse.json({ error: '无法克隆该仓库，请检查链接或权限' }, { status: 500 });

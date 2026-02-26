@@ -68,7 +68,26 @@ export async function GET(
             if (fs.existsSync(tempDirPath)) {
                 fs.rmSync(tempDirPath, { recursive: true, force: true });
             }
-            const cloneCommand = `git clone --depth 1 ${skill.gitLabUrl} ${tempDirName}`;
+
+            let cloneUrl = skill.gitLabUrl;
+            const token = process.env.GITLAB_PRIVATE_TOKEN;
+
+            if (token && (cloneUrl.includes('gitlab') || cloneUrl.includes('git'))) {
+                if (cloneUrl.startsWith('http://') || cloneUrl.startsWith('https://')) {
+                    try {
+                        const urlObj = new URL(cloneUrl);
+                        if (!urlObj.username) {
+                            urlObj.username = 'oauth2';
+                            urlObj.password = token;
+                            cloneUrl = urlObj.toString();
+                        }
+                    } catch {
+                        console.error('Invalid URL for token injection:', cloneUrl);
+                    }
+                }
+            }
+
+            const cloneCommand = `git clone --depth 1 ${cloneUrl} ${tempDirName}`;
             await execPromise(cloneCommand, {
                 cwd: cacheBaseDir,
                 ...gitOptions

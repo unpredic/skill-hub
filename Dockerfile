@@ -29,6 +29,9 @@ WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
+# Install git for repository cloning
+RUN apk add --no-cache git
+
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
@@ -46,6 +49,9 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 # Actually, the user 'nextjs' needs permissions to write to skills.json if it exists.
 # We'll touch a dummy skills.json and set permissions so the volume mount works correctly or fallback works.
 RUN touch skills.json && chown nextjs:nodejs skills.json
+
+# Create and set permissions for skills cache directory
+RUN mkdir -p .cloned_skills && chown nextjs:nodejs .cloned_skills
 
 USER nextjs
 
