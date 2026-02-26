@@ -20,7 +20,7 @@ export default function CustomSelect({ options, value, onChange, label, classNam
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
 
-    const normalizedOptions: Option[] = (options as any[]).map(opt =>
+    const normalizedOptions: Option[] = (options as (Option | string)[]).map(opt =>
         typeof opt === 'string' ? { value: opt, label: opt } : opt
     );
 
