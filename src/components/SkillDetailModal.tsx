@@ -30,32 +30,32 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
             case 'Claude Code':
                 if (installScope === 'Global') {
                     return osType === 'Linux'
-                        ? '~/.claude/skills/'
-                        : '%USERPROFILE%\\.claude\\skills\\';
+                        ? '~/.claude/'
+                        : '%USERPROFILE%\\.claude\\';
                 } else {
                     return osType === 'Linux'
-                        ? './.claude/skills/'
-                        : '.\\.claude\\skills\\';
+                        ? './.claude/'
+                        : '.\\.claude\\';
                 }
             case 'Cline':
                 if (installScope === 'Global') {
                     return osType === 'Linux'
-                        ? '~/.cline/skills/'
-                        : '%USERPROFILE%\\.cline\\skills\\';
+                        ? '~/.cline/'
+                        : '%USERPROFILE%\\.cline\\';
                 } else {
                     return osType === 'Linux'
-                        ? './.cline/skills/'
-                        : '.\\.cline\\skills\\';
+                        ? './.cline/'
+                        : '.\\.cline\\';
                 }
             case 'OpenCode':
                 if (installScope === 'Global') {
                     return osType === 'Linux'
-                        ? '~/.config/opencode/skills/'
-                        : '%USERPROFILE%\\.config\\opencode\\skills\\';
+                        ? '~/.config/opencode/'
+                        : '%USERPROFILE%\\.config\\opencode\\';
                 } else {
                     return osType === 'Linux'
-                        ? './.opencode/skills/'
-                        : '.\\.opencode\\skills\\';
+                        ? './.opencode/'
+                        : '.\\.opencode\\';
                 }
             default:
                 return './custom_skills/';
