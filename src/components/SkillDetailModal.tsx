@@ -19,7 +19,7 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
 
     const [os, setOs] = useState<OS>('Linux');
     const [targetApp, setTargetApp] = useState<string>(TARGET_APPS[0]);
-    const [scope, setScope] = useState<Scope>('Project');
+    const [scope, setScope] = useState<Scope>('Global');
     const [copied, setCopied] = useState(false);
 
     if (!skill) return null;
@@ -30,32 +30,32 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
             case 'Claude Code':
                 if (installScope === 'Global') {
                     return osType === 'Linux'
-                        ? '~/.claude/'
-                        : '%USERPROFILE%\\.claude\\';
+                        ? '~/.claude/skills/'
+                        : '%USERPROFILE%\\.claude\\skills\\';
                 } else {
                     return osType === 'Linux'
-                        ? './.claude/'
-                        : '.\\.claude\\';
+                        ? './.claude/skills/'
+                        : '.\\.claude\\skills\\';
                 }
             case 'Cline':
                 if (installScope === 'Global') {
                     return osType === 'Linux'
-                        ? '~/.cline/'
-                        : '%USERPROFILE%\\.cline\\';
+                        ? '~/.cline/skills/'
+                        : '%USERPROFILE%\\.cline\\skills\\';
                 } else {
                     return osType === 'Linux'
-                        ? './.cline/'
-                        : '.\\.cline\\';
+                        ? './.cline/skills/'
+                        : '.\\.cline\\skills\\';
                 }
             case 'OpenCode':
                 if (installScope === 'Global') {
                     return osType === 'Linux'
-                        ? '~/.config/opencode/'
-                        : '%USERPROFILE%\\.config\\opencode\\';
+                        ? '~/.config/opencode/skills/'
+                        : '%USERPROFILE%\\.config\\opencode\\skills\\';
                 } else {
                     return osType === 'Linux'
-                        ? './.opencode/'
-                        : '.\\.opencode\\';
+                        ? './.opencode/skills/'
+                        : '.\\.opencode\\skills\\';
                 }
             default:
                 return './custom_skills/';
@@ -72,14 +72,24 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
         const repoName = getRepoName(skill.gitLabUrl);
         const isWin = os === 'Windows';
 
-        // Final destination path for this specific skill
+        // Final destination name: if sub-path exists, use the sub-path folder name, else use repo name
+        const pathValue = skill.path || '';
+        const hasSubPath = pathValue && pathValue !== '/' && pathValue !== '.';
+
+        let finalDestName = repoName;
+        if (hasSubPath) {
+            const pathParts = pathValue.split(/[/\\]/).filter(Boolean);
+            if (pathParts.length > 0) {
+                finalDestName = pathParts[pathParts.length - 1];
+            }
+        }
+
         const cleanInstallPath = installPath.endsWith('/') || installPath.endsWith('\\') ? installPath.slice(0, -1) : installPath;
         const slash = isWin ? '\\' : '/';
-        const finalDest = `${cleanInstallPath}${slash}${repoName}`;
+        const finalDest = `${cleanInstallPath}${slash}${finalDestName}`;
 
         // Base git clone command
         // If skill has a path (subfolder), we need special handling
-        const hasSubPath = skill.path && skill.path !== '/' && skill.path !== '.';
 
         if (!hasSubPath) {
             if (isWin) {
@@ -91,7 +101,6 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
 
         // Sub-path installation logic
         const tempDir = `temp_skill_${Math.random().toString(36).substring(2, 7)}`;
-        const pathValue = skill.path || '';
         const subPath = pathValue.startsWith('/') ? pathValue.slice(1) : pathValue;
         const normalizedSubPath = isWin ? subPath.replace(/\//g, '\\') : subPath.replace(/\\/g, '/');
 
@@ -108,7 +117,25 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
     const command = generateCommand();
 
     const handleCopy = () => {
-        navigator.clipboard.writeText(command);
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(command);
+        } else {
+            // Fallback for non-secure contexts (HTTP/Intranet)
+            const textArea = document.createElement("textarea");
+            textArea.value = command;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            textArea.style.top = "0";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Fallback copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     };
