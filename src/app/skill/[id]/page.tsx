@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { notFound, useParams, useRouter } from 'next/navigation';
+import { notFound, useParams, useRouter, useSearchParams } from 'next/navigation';
 import { Skill } from '@/data/mockSkills';
 import { ArrowLeft, Terminal, Github, Loader2, Trash2 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
@@ -12,6 +12,7 @@ import SkillDetailModal from '@/components/SkillDetailModal';
 export default function SkillDetailPage() {
     const params = useParams();
     const router = useRouter();
+    const searchParams = useSearchParams();
     const [skill, setSkill] = useState<Skill | null>(null);
     const [readme, setReadme] = useState<string | null>(null);
     const [isLoadingSkill, setIsLoadingSkill] = useState(true);
@@ -104,7 +105,10 @@ export default function SkillDetailPage() {
                 <div className="max-w-5xl mx-auto px-6 sm:px-8">
                     <div className="flex items-center justify-between py-5">
                         <button
-                            onClick={() => router.push('/')}
+                            onClick={() => {
+                                const tab = searchParams.get('tab');
+                                router.push(tab ? `/?tab=${tab}` : '/');
+                            }}
                             className="flex items-center gap-2 text-text-200 hover:text-text-100 transition-all duration-300 hover:-translate-x-1"
                         >
                             <ArrowLeft size={18} />

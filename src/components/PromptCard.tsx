@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import * as LucideIcons from 'lucide-react';
 import { PromptSkill } from '@/data/promptSkills';
 
+import Link from 'next/link';
+
 interface PromptCardProps {
     prompt: PromptSkill;
     isSelectionMode?: boolean;
@@ -36,14 +38,22 @@ export default function PromptCard({
 
     return (
         <div
-            onClick={() => isSelectionMode && onToggleSelect?.(prompt.id)}
             className={`flex flex-col h-full bg-bg-100/70 dark:bg-bg-100/10 backdrop-blur-xl rounded-[2rem] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-500 group overflow-hidden ${isSelectionMode ? 'cursor-pointer' : ''
                 } ${isSelected
                     ? 'ring-2 ring-accent-orange shadow-[0_8px_30px_-4px_rgba(255,140,66,0.3)]'
-                    : 'hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.1)] hover:-translate-y-1.5 dark:hover:shadow-[0_20px_40px_-12px_rgba(255,255,255,0.05)]'
+                    : 'hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)] hover:-translate-y-1.5 dark:hover:shadow-[0_20px_40px_-12px_rgba(255,255,255,0.05)]'
                 }`}
         >
-            <div className="flex-[1_0_auto] flex flex-col p-5 pb-4">
+            <Link
+                href={isSelectionMode ? '#' : `/prompt/${prompt.id}?tab=prompts`}
+                onClick={(e) => {
+                    if (isSelectionMode) {
+                        e.preventDefault();
+                        if (onToggleSelect) onToggleSelect(prompt.id);
+                    }
+                }}
+                className="flex-[1_0_auto] flex flex-col p-5 pb-4 focus:outline-none"
+            >
                 <div className="flex items-start gap-4 mb-3">
                     <div className="flex items-center gap-3 shrink-0">
                         {isSelectionMode && (
@@ -71,7 +81,7 @@ export default function PromptCard({
                         {prompt.description}
                     </p>
                 </div>
-            </div>
+            </Link>
 
             {!isSelectionMode && (
                 <div className="p-5 pt-0 mt-auto">

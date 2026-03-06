@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import { Search, Plus, Layers, Settings2, Trash2, X as CloseIcon, Loader2, Check } from 'lucide-react';
 import SkillCard from '@/components/SkillCard';
 import PromptCard from '@/components/PromptCard';
@@ -12,8 +13,11 @@ import { Skill } from '@/data/mockSkills';
 import { mockPrompts, PromptSkill } from '@/data/promptSkills';
 
 export default function Home() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
   // Main content states
-  const [activeTab, setActiveTab] = useState<'skills' | 'prompts'>('skills');
+  const [activeTab, setActiveTab] = useState<'skills' | 'prompts'>((searchParams.get('tab') as 'skills' | 'prompts') || 'skills');
   const [skills, setSkills] = useState<Skill[]>([]);
   const [prompts, setPrompts] = useState<PromptSkill[]>(mockPrompts);
   const [searchQuery, setSearchQuery] = useState('');
@@ -107,6 +111,15 @@ export default function Home() {
     }
   };
 
+  const handleTabChange = (tab: 'skills' | 'prompts') => {
+    setActiveTab(tab);
+    exitSelectionMode();
+    // Update URL without refreshing
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('tab', tab);
+    router.replace(`/?${params.toString()}`, { scroll: false });
+  };
+
   const exitSelectionMode = () => {
     setIsSelectionMode(false);
     setSelectedIds(new Set());
@@ -164,7 +177,7 @@ export default function Home() {
               {/* Navigation Tabs - Moved here for stability */}
               <div className="flex bg-bg-200 dark:bg-bg-300/20 p-1 rounded-2xl">
                 <button
-                  onClick={() => { setActiveTab('skills'); exitSelectionMode(); }}
+                  onClick={() => handleTabChange('skills')}
                   className={`px-6 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'skills'
                     ? 'bg-bg-100 dark:bg-white/10 text-accent-orange shadow-sm'
                     : 'text-text-200 hover:text-text-100'
@@ -173,7 +186,7 @@ export default function Home() {
                   技能
                 </button>
                 <button
-                  onClick={() => { setActiveTab('prompts'); exitSelectionMode(); }}
+                  onClick={() => handleTabChange('prompts')}
                   className={`px-6 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'prompts'
                     ? 'bg-bg-100 dark:bg-white/10 text-accent-orange shadow-sm'
                     : 'text-text-200 hover:text-text-100'

@@ -48,7 +48,7 @@ export default function SkillCard({
                 }`}
         >
             <Link
-                href={isSelectionMode ? '#' : `/skill/${skill.id}`}
+                href={isSelectionMode ? '#' : `/skill/${skill.id}?tab=skills`}
                 onClick={(e) => {
                     if (isSelectionMode) {
                         e.preventDefault();

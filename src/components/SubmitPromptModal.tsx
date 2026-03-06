@@ -7,15 +7,18 @@ import { PromptSkill } from '@/data/promptSkills';
 interface SubmitPromptModalProps {
     onClose: () => void;
     onSubmitSuccess: (newPrompt: PromptSkill) => void;
+    initialData?: PromptSkill;
 }
 
-export default function SubmitPromptModal({ onClose, onSubmitSuccess }: SubmitPromptModalProps) {
-    const [title, setTitle] = useState('');
-    const [description, setDescription] = useState('');
-    const [content, setContent] = useState('');
+export default function SubmitPromptModal({ onClose, onSubmitSuccess, initialData }: SubmitPromptModalProps) {
+    const [title, setTitle] = useState(initialData?.title || '');
+    const [description, setDescription] = useState(initialData?.description || '');
+    const [content, setContent] = useState(initialData?.content || '');
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState('');
+
+    const isEditMode = !!initialData;
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -29,27 +32,29 @@ export default function SubmitPromptModal({ onClose, onSubmitSuccess }: SubmitPr
         setError('');
 
         try {
-            const response = await fetch('/api/prompts', {
-                method: 'POST',
+            const apiUrl = isEditMode ? `/api/prompts/${initialData.id}` : '/api/prompts';
+            const response = await fetch(apiUrl, {
+                method: isEditMode ? 'PUT' : 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
                     title,
                     description,
-                    content
+                    content,
+                    ...(isEditMode ? { iconName: initialData.iconName } : {})
                 }),
             });
 
             if (!response.ok) {
-                throw new Error('提交失败');
+                throw new Error(isEditMode ? '更新失败' : '提交失败');
             }
 
             const savedPrompt = await response.json();
             onSubmitSuccess(savedPrompt);
             onClose();
         } catch (err: unknown) {
-            setError(err instanceof Error ? err.message : '提交时发生错误，请稍后重试');
+            setError(err instanceof Error ? err.message : '操作时发生错误，请稍后重试');
         } finally {
             setIsSubmitting(false);
         }
@@ -68,7 +73,7 @@ export default function SubmitPromptModal({ onClose, onSubmitSuccess }: SubmitPr
                             <div className="p-2 bg-accent-orange/10 dark:bg-accent-orange/20 rounded-xl">
                                 <MessageSquare size={20} className="text-accent-orange" />
                             </div>
-                            提交新提示词
+                            {isEditMode ? '编辑提示词' : '提交新提示词'}
                         </h2>
                     </div>
                     <button
@@ -156,12 +161,12 @@ export default function SubmitPromptModal({ onClose, onSubmitSuccess }: SubmitPr
                             {isSubmitting ? (
                                 <>
                                     <Loader2 size={18} className="animate-spin" />
-                                    提交中...
+                                    {isEditMode ? '保存中...' : '提交中...'}
                                 </>
                             ) : (
                                 <>
-                                    <Send size={18} />
-                                    提交提示词
+                                    {isEditMode ? <Send size={18} /> : <Send size={18} />}
+                                    {isEditMode ? '保存修改' : '提交提示词'}
                                 </>
                             )}
                         </button>

@@ -6,6 +6,7 @@ export interface PromptSkill {
     uploader: string;
     iconName?: string;
     createdAt: string;
+    updatedAt?: string;
 }
 
 export const mockPrompts: PromptSkill[] = [
