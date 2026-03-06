@@ -141,51 +141,51 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-md transition-all duration-300"
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-bg-200/40 dark:bg-black/60 backdrop-blur-md transition-all duration-500"
             onClick={onClose}>
             <div
-                className="w-full max-w-2xl bg-white/95 dark:bg-zinc-950/95 backdrop-blur-xl rounded-3xl shadow-[0_24px_48px_-12px_rgba(0,0,0,0.18)] border border-zinc-200/80 dark:border-zinc-800/80 flex flex-col overflow-visible animate-in fade-in zoom-in-95 duration-300"
+                className="w-full max-w-2xl bg-bg-100/80 dark:bg-bg-100/20 backdrop-blur-2xl rounded-[2.5rem] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.1)] flex flex-col overflow-visible animate-in fade-in zoom-in-95 duration-500"
                 onClick={e => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="flex items-center justify-between p-7 border-b border-zinc-100 dark:border-zinc-800/50">
+                <div className="flex items-center justify-between p-8 border-b border-bg-300/30 dark:border-white/10">
                     <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-2xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 flex items-center justify-center text-zinc-600 dark:text-zinc-400">
-                            <Terminal size={24} strokeWidth={1.5} />
+                        <div className="w-14 h-14 rounded-[1.25rem] bg-accent-orange/10 dark:bg-accent-orange/20 flex items-center justify-center text-accent-orange overflow-hidden">
+                            <Terminal size={28} strokeWidth={1.5} />
                         </div>
                         <div>
-                            <h2 className="text-xl font-bold text-zinc-900 dark:text-white tracking-tight">
+                            <h2 className="text-xl font-bold text-text-100 tracking-tight">
                                 智能安装指南
                             </h2>
-                            <p className="text-[13px] text-zinc-500 font-medium">
-                                获取 <span className="text-zinc-900 dark:text-zinc-300">{skill.title}</span> 的部署指令
+                            <p className="text-[14px] text-text-200 font-medium">
+                                获取 <span className="text-accent-orange">{skill.title}</span> 的部署指令
                             </p>
                         </div>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2.5 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 rounded-2xl transition-all duration-200 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700"
+                        className="p-3 text-text-200 hover:text-accent-orange bg-bg-200 hover:bg-bg-300 dark:bg-bg-200/10 dark:hover:bg-bg-300/20 rounded-2xl transition-all duration-300"
                     >
                         <X size={20} />
                     </button>
                 </div>
 
                 {/* Body */}
-                <div className="p-7 space-y-8">
+                <div className="p-8 space-y-8">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                         {/* System Selection */}
                         <div className="flex flex-col justify-end">
-                            <label className="text-sm font-bold text-zinc-600 dark:text-zinc-400 mb-2.5 block px-0.5">
+                            <label className="text-sm font-bold text-text-200 mb-3 block px-1">
                                 操作系统
                             </label>
-                            <div className="flex bg-zinc-50/80 dark:bg-zinc-900/50 p-1 rounded-[16px] border border-zinc-100 dark:border-zinc-800/50 h-11 items-center">
+                            <div className="flex bg-bg-200/80 dark:bg-bg-200/10 p-1.5 rounded-[1.25rem] h-12 items-center">
                                 {(['Windows', 'Linux'] as const).map(sys => (
                                     <button
                                         key={sys}
                                         onClick={() => setOs(sys)}
-                                        className={`flex-1 flex items-center justify-center h-full text-sm font-bold rounded-xl transition-all duration-200 ${os === sys
-                                            ? 'bg-white dark:bg-zinc-800 text-zinc-800 dark:text-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] ring-1 ring-zinc-200/50 dark:ring-zinc-700/50'
-                                            : 'text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
+                                        className={`flex-1 flex items-center justify-center h-full text-sm font-bold rounded-xl transition-all duration-300 ${os === sys
+                                            ? 'bg-bg-100 dark:bg-bg-300/40 text-text-100 shadow-[0_4px_12px_rgba(0,0,0,0.05)]'
+                                            : 'text-text-200 hover:text-text-100'
                                             }`}
                                     >
                                         {sys}
@@ -217,32 +217,32 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
                     {/* Command Display */}
                     <div className="space-y-4">
                         <div className="flex items-center justify-between px-1">
-                            <label className="text-[13px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                            <label className="text-[14px] font-bold text-text-200 uppercase tracking-wider">
                                 终端运行命令
                             </label>
                         </div>
 
                         <div className="relative group">
-                            <div className="absolute -inset-0.5 bg-gradient-to-r from-zinc-200 to-zinc-200 dark:from-zinc-800 dark:to-zinc-800 rounded-[22px] opacity-0 group-hover:opacity-100 transition duration-500 blur-sm"></div>
-                            <div className="relative p-5 bg-zinc-950 border border-zinc-800/50 rounded-3xl overflow-hidden min-h-[100px] flex items-center shadow-2xl">
-                                <pre className="w-full text-[13px] text-zinc-300 font-mono leading-relaxed whitespace-pre-wrap pr-12">
+                            <div className="absolute -inset-0.5 bg-gradient-to-r from-accent-orange/30 to-accent-orange/10 dark:from-accent-orange/20 dark:to-bg-300/20 rounded-[2rem] opacity-0 group-hover:opacity-100 transition duration-700 blur-xl"></div>
+                            <div className="relative p-6 bg-bg-200/80 dark:bg-bg-300/20 backdrop-blur-md rounded-[1.75rem] overflow-hidden min-h-[110px] flex items-center shadow-inner">
+                                <pre className="w-full text-[14px] text-text-100 font-mono leading-relaxed whitespace-pre-wrap pr-14">
                                     <code>{command}</code>
                                 </pre>
                                 <button
                                     onClick={handleCopy}
-                                    className={`absolute right-4 p-3 rounded-2xl transition-all duration-300 border ${copied
-                                        ? 'bg-green-500/10 border-green-500/20 text-green-400'
-                                        : 'bg-zinc-800 hover:bg-zinc-700 border-zinc-700 text-zinc-300'
+                                    className={`absolute right-5 p-3.5 rounded-2xl transition-all duration-300 shadow-sm ${copied
+                                        ? 'bg-green-500/10 text-green-500'
+                                        : 'bg-white dark:bg-bg-300/50 hover:bg-accent-orange hover:text-white text-text-200 dark:text-text-100 hover:shadow-[0_8px_16px_-6px_rgba(255,140,66,0.5)]'
                                         }`}
                                     title="Copy to clipboard"
                                 >
-                                    {copied ? <Check size={18} /> : <Copy size={18} />}
+                                    {copied ? <Check size={20} /> : <Copy size={20} />}
                                 </button>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-2 px-1 text-[12px] text-zinc-400 italic">
-                            <Check size={12} className="text-zinc-500" />
+                        <div className="flex items-center gap-2 px-2 text-[13px] text-text-200 font-medium">
+                            <Check size={14} className="text-accent-orange" />
                             <span>自动创建相关目录并进行克隆，环境配置即刻就绪。</span>
                         </div>
                     </div>

@@ -39,7 +39,7 @@ export default function CustomSelect({ options, value, onChange, label, classNam
     return (
         <div className={`relative flex flex-col justify-end ${className}`} ref={containerRef}>
             {label && (
-                <label className="text-sm font-bold text-zinc-600 dark:text-zinc-400 mb-2.5 px-0.5 block">
+                <label className="text-sm font-bold text-text-200 mb-2.5 px-0.5 block">
                     {label}
                 </label>
             )}
@@ -47,26 +47,26 @@ export default function CustomSelect({ options, value, onChange, label, classNam
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
                 className={`
-                    w-full h-11 px-4 flex items-center justify-between
-                    bg-white dark:bg-zinc-900 
-                    border border-zinc-200 dark:border-zinc-800 
-                    rounded-xl text-sm text-zinc-800 dark:text-zinc-100
-                    hover:border-zinc-300 dark:hover:border-zinc-700
-                    focus:outline-none focus:ring-2 focus:ring-zinc-900/5 dark:focus:ring-zinc-100/5
-                    transition-all duration-200
-                    ${isOpen ? 'ring-2 ring-zinc-900/5 dark:ring-zinc-100/5 border-zinc-400 dark:border-zinc-600' : ''}
+                    w-full h-[3.25rem] px-4 flex items-center justify-between
+                    bg-bg-200 dark:bg-bg-200/20 
+                    border-transparent
+                    rounded-[1.25rem] text-[15px] font-bold text-text-100
+                    hover:bg-bg-300/50 dark:hover:bg-bg-300/40
+                    focus:outline-none focus:ring-2 focus:ring-accent-orange/50
+                    transition-all duration-300 shadow-inner
+                    ${isOpen ? 'ring-2 ring-accent-orange/50 shadow-none' : ''}
                 `}
             >
-                <span className="truncate">{selectedOption?.label}</span>
+                <span className="truncate pr-2">{selectedOption?.label}</span>
                 <ChevronDown
-                    size={16}
-                    className={`text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+                    size={18}
+                    className={`text-text-200 transition-transform duration-300 ${isOpen ? 'rotate-180 text-accent-orange' : ''}`}
                 />
             </button>
 
             {isOpen && (
-                <div className="absolute top-full z-50 w-full mt-1.5 py-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-xl shadow-black/5 animate-in fade-in zoom-in-95 duration-200">
-                    <div className="max-h-60 overflow-auto">
+                <div className="absolute top-full left-0 z-50 w-full min-w-max mt-2 py-2 bg-bg-100/90 dark:bg-bg-100/40 backdrop-blur-xl border border-bg-300/30 dark:border-white/10 rounded-2xl shadow-[0_12px_40px_-10px_rgba(0,0,0,0.15)] animate-in fade-in zoom-in-95 duration-200">
+                    <div className="max-h-60 overflow-y-auto px-1.5 scrollbar-thin scrollbar-thumb-bg-300/50">
                         {normalizedOptions.map((option) => (
                             <button
                                 key={option.value}
@@ -75,14 +75,14 @@ export default function CustomSelect({ options, value, onChange, label, classNam
                                     setIsOpen(false);
                                 }}
                                 className={`
-                                    w-full px-4 py-2 text-sm text-left flex items-center justify-between
-                                    hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors
-                                    ${value === option.value ? 'text-zinc-900 dark:text-white font-bold bg-zinc-50/50 dark:bg-zinc-800/30' : 'text-zinc-600 dark:text-zinc-400'}
+                                    w-full px-4 py-3 my-0.5 text-[14px] text-left flex items-center justify-between rounded-xl
+                                    hover:bg-bg-200/80 dark:hover:bg-bg-300/30 transition-all duration-200
+                                    ${value === option.value ? 'text-accent-orange font-bold bg-accent-orange/10 dark:bg-accent-orange/20 shadow-sm' : 'text-text-200 font-medium'}
                                 `}
                             >
-                                <span>{option.label}</span>
+                                <span className="whitespace-nowrap pr-5">{option.label}</span>
                                 {value === option.value && (
-                                    <Check size={14} className="text-zinc-900 dark:text-zinc-100" />
+                                    <Check size={16} className="text-accent-orange shrink-0" strokeWidth={3} />
                                 )}
                             </button>
                         ))}

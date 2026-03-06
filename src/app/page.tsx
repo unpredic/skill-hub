@@ -115,40 +115,40 @@ export default function Home() {
   });
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 font-sans transition-colors duration-300">
+    <div className="min-h-screen bg-bg-100 font-sans transition-colors duration-500">
       {/* Header */}
-      <header className="sticky top-0 z-30 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
+      <header className="sticky top-0 z-30 bg-bg-100/80 dark:bg-bg-100/20 backdrop-blur-2xl border-b border-bg-300/30 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between py-4 gap-4">
             {/* Left: Logo */}
             <div className="flex items-center gap-3 shrink-0">
-              <div className="w-8 h-8 bg-zinc-900 dark:bg-zinc-100 rounded-lg flex items-center justify-center">
-                <span className="text-white dark:text-zinc-900 font-bold text-lg">S</span>
+              <div className="w-10 h-10 bg-accent-orange/10 dark:bg-accent-orange/20 rounded-xl flex items-center justify-center">
+                <span className="text-accent-orange font-bold text-xl">S</span>
               </div>
-              <h1 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 tracking-tight hidden md:block">Inner-Skill-Hub</h1>
+              <h1 className="text-xl font-bold text-text-100 tracking-tight hidden md:block">Inner-Skill-Hub</h1>
             </div>
 
             {/* Center: Search Bar */}
             <div className="flex-1 max-w-xl px-2">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" size={18} />
+              <div className="relative group">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-text-200 group-focus-within:text-accent-orange transition-colors" size={18} />
                 <input
                   type="text"
                   placeholder="搜索技能..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-zinc-100 dark:bg-zinc-900 border-transparent focus:bg-white dark:focus:bg-zinc-950 border focus:border-zinc-300 dark:focus:border-zinc-700 text-sm md:text-base rounded-full text-zinc-900 dark:text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 dark:focus:ring-white/10 transition-all"
+                  className="w-full pl-11 pr-5 py-2.5 bg-bg-200 dark:bg-bg-200/20 border-transparent text-sm md:text-[15px] font-medium rounded-full text-text-100 placeholder:text-text-200/50 focus:outline-none focus:ring-2 focus:ring-accent-orange/50 transition-all shadow-inner"
                 />
               </div>
             </div>
 
             {/* Right: Actions */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
               <button
                 onClick={() => setIsSelectionMode(!isSelectionMode)}
-                className={`flex items-center justify-center gap-2 px-3 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors border ${isSelectionMode
-                  ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-transparent'
-                  : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800'
+                className={`flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-bold transition-all duration-300 ${isSelectionMode
+                  ? 'bg-accent-orange text-white shadow-[0_4px_12px_rgba(255,140,66,0.3)]'
+                  : 'bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-bg-300/50 hover:text-accent-orange dark:hover:bg-bg-300/40'
                   }`}
               >
                 <Settings2 size={16} />
@@ -156,7 +156,7 @@ export default function Home() {
               </button>
               <button
                 onClick={() => setIsBatchSubmitModalOpen(true)}
-                className="flex items-center justify-center gap-2 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 px-3 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors"
+                className="flex items-center justify-center gap-2 bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-bg-300/50 hover:text-accent-orange px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-bold transition-all duration-300"
                 title="批量提交"
               >
                 <Layers size={16} />
@@ -164,7 +164,7 @@ export default function Home() {
               </button>
               <button
                 onClick={() => setIsSubmitModalOpen(true)}
-                className="flex items-center justify-center gap-2 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 px-3 sm:px-4 py-2 rounded-full text-sm font-medium transition-colors"
+                className="flex items-center justify-center gap-2 bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-accent-orange hover:text-white px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-bold transition-all duration-300 hover:shadow-[0_4px_12px_rgba(255,140,66,0.3)] hover:-translate-y-0.5"
                 title="单个提交"
               >
                 <Plus size={16} />
@@ -197,12 +197,12 @@ export default function Home() {
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="w-16 h-16 bg-zinc-100 dark:bg-zinc-900 rounded-full flex items-center justify-center mb-4">
-              <Search size={32} className="text-zinc-400" />
+          <div className="flex flex-col items-center justify-center py-24 text-center">
+            <div className="w-20 h-20 bg-bg-200 dark:bg-bg-300/20 shadow-inner rounded-3xl flex items-center justify-center mb-5 hover:-translate-y-1 transition-transform duration-500">
+              <Search size={36} className="text-text-200" />
             </div>
-            <h3 className="text-lg font-medium text-zinc-900 dark:text-zinc-50 mb-1">未找到技能</h3>
-            <p className="text-zinc-500 max-w-sm">
+            <h3 className="text-xl font-bold text-text-100 mb-2">未找到技能</h3>
+            <p className="text-text-200 text-[15px] max-w-sm font-medium">
               按您的搜索和筛选条件，未能找到匹配的技能仓库。尝试调整搜索词或提交新的技能。
             </p>
           </div>
@@ -233,36 +233,36 @@ export default function Home() {
 
       {/* Floating Batch Action Bar */}
       {isSelectionMode && (
-        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 animate-in slide-in-from-bottom-5 duration-300 w-full max-w-lg px-4">
-          <div className="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-6 py-4 rounded-2xl shadow-2xl flex items-center justify-between gap-6 border border-white/10 dark:border-black/5 backdrop-blur-md">
-            <div className="flex items-center gap-4">
+        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 animate-in slide-in-from-bottom-5 duration-500 w-full max-w-lg px-4">
+          <div className="bg-bg-100/90 dark:bg-bg-100/20 text-text-100 px-7 py-5 rounded-[2rem] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)] flex items-center justify-between gap-6 backdrop-blur-xl border border-bg-300/30 dark:border-white/10">
+            <div className="flex items-center gap-5">
               <button
                 onClick={handleSelectAll}
                 className="flex items-center gap-2 group transition-opacity hover:opacity-80"
               >
-                <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${selectedIds.size === filteredSkills.length && filteredSkills.length > 0
-                  ? 'bg-zinc-100 dark:bg-zinc-900 border-transparent'
-                  : 'border-white/30 dark:border-black/20'
+                <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all duration-300 ${selectedIds.size === filteredSkills.length && filteredSkills.length > 0
+                  ? 'bg-accent-orange border-transparent'
+                  : 'border-text-200/30 bg-bg-200/50'
                   }`}>
                   {selectedIds.size === filteredSkills.length && filteredSkills.length > 0 && (
-                    <Check size={12} className="text-zinc-900 dark:text-white" />
+                    <Check size={14} className="text-white" strokeWidth={3} />
                   )}
                 </div>
-                <span className="text-sm font-medium">全选</span>
+                <span className="text-[14px] font-bold text-text-100 whitespace-nowrap">全选</span>
               </button>
-              <div className="w-px h-4 bg-white/20 dark:bg-zinc-900/10" />
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold bg-white/20 dark:bg-zinc-900/10 px-2 py-0.5 rounded-lg">
+              <div className="w-px h-5 bg-text-200/20" />
+              <div className="flex items-center gap-2.5">
+                <span className="text-[14px] font-bold bg-accent-orange/10 text-accent-orange px-2.5 py-1 rounded-lg">
                   {selectedIds.size}
                 </span>
-                <span className="text-sm font-medium">项已选择</span>
+                <span className="text-[14px] font-bold text-text-100 whitespace-nowrap">项已选择</span>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
               <button
                 onClick={exitSelectionMode}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-white/10 dark:hover:bg-zinc-900/5 text-sm font-medium transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl hover:bg-bg-300/30 text-[14px] font-bold text-text-200 transition-colors whitespace-nowrap shrink-0"
                 disabled={isBatchDeleting}
               >
                 <CloseIcon size={16} />
@@ -271,7 +271,7 @@ export default function Home() {
               <button
                 onClick={handleBatchDelete}
                 disabled={selectedIds.size === 0 || isBatchDeleting}
-                className="flex items-center gap-2 px-4 py-1.5 bg-red-500 hover:bg-red-600 text-white rounded-xl text-sm font-bold transition-all shadow-lg active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 px-5 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-2xl text-[14px] font-bold transition-all duration-300 shadow-lg hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-6px_rgba(239,68,68,0.5)] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none whitespace-nowrap shrink-0"
               >
                 {isBatchDeleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
                 删除选中

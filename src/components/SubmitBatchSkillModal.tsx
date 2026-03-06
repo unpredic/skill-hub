@@ -137,22 +137,24 @@ export default function SubmitBatchSkillModal({ onClose, onSubmitSuccess }: Subm
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-bg-200/40 dark:bg-black/60 backdrop-blur-md transition-all duration-500"
             onClick={onClose}>
             <div
-                className="w-full max-w-2xl bg-white dark:bg-zinc-950 rounded-2xl shadow-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[90vh]"
+                className="w-full max-w-2xl bg-bg-100/80 dark:bg-bg-100/20 backdrop-blur-2xl rounded-[2rem] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.1)] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-500 max-h-[90vh]"
                 onClick={e => e.stopPropagation()}
             >
-                <div className="flex items-center justify-between p-6 border-b border-zinc-100 dark:border-zinc-800">
+                <div className="flex items-center justify-between p-7 border-b border-bg-300/30 dark:border-white/10">
                     <div>
-                        <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
-                            <Send size={20} className="text-zinc-500" />
+                        <h2 className="text-xl font-bold text-text-100 flex items-center gap-3">
+                            <div className="p-2 bg-accent-orange/10 dark:bg-accent-orange/20 rounded-xl">
+                                <Send size={20} className="text-accent-orange" />
+                            </div>
                             批量提交
                         </h2>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-2 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 rounded-full transition-colors"
+                        className="p-3 text-text-200 hover:text-accent-orange bg-bg-200 hover:bg-bg-300 dark:bg-bg-200/10 dark:hover:bg-bg-300/20 rounded-2xl transition-all duration-300"
                     >
                         <X size={20} />
                     </button>
@@ -169,23 +171,23 @@ export default function SubmitBatchSkillModal({ onClose, onSubmitSuccess }: Subm
                     {step === 1 ? (
                         <form id="analyze-form" onSubmit={handleAnalyze} className="space-y-6">
                             <div className="space-y-2">
-                                <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                                    GitLab/Git 仓库链接 <span className="text-red-500">*</span>
+                                <label className="text-[14px] font-bold text-text-100 ml-1">
+                                    GitLab/Git 仓库链接 <span className="text-accent-orange">*</span>
                                 </label>
-                                <div className="relative">
-                                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                        <LinkIcon size={16} className="text-zinc-400" />
+                                <div className="relative group">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <LinkIcon size={18} className="text-text-200 group-focus-within:text-accent-orange transition-colors" />
                                     </div>
                                     <input
                                         type="url"
                                         value={url}
                                         onChange={(e) => setUrl(e.target.value)}
                                         placeholder="https://gitlab.example.com/..."
-                                        className="w-full pl-10 pr-4 py-2.5 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-sm rounded-xl focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100 outline-none transition-all placeholder:text-zinc-400"
+                                        className="w-full pl-11 pr-4 py-3.5 bg-bg-200 dark:bg-bg-200/20 text-text-100 text-[15px] font-medium rounded-2xl focus:ring-2 focus:ring-accent-orange/50 outline-none transition-all placeholder:text-text-200/50 shadow-inner"
                                         required
                                     />
                                 </div>
-                                <p className="text-xs text-zinc-500">
+                                <p className="text-[13px] text-text-200 ml-1 mt-1.5 font-medium">
                                     系统将拉取该仓库，并自动扫描所有包含 SKILL.md 文件的子目录作为技能列表。
                                 </p>
                             </div>
@@ -193,12 +195,12 @@ export default function SubmitBatchSkillModal({ onClose, onSubmitSuccess }: Subm
                     ) : (
                         <div className="space-y-4">
                             <div className="flex items-center justify-between pb-2">
-                                <h3 className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                                <h3 className="text-sm font-bold text-text-100 ml-1">
                                     共检测到 {detectedSkills.length} 个技能
                                 </h3>
                                 <button
                                     onClick={toggleAll}
-                                    className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 flex items-center gap-1.5"
+                                    className="text-sm text-text-200 hover:text-accent-orange font-bold flex items-center gap-1.5 transition-colors"
                                 >
                                     {detectedSkills.every(s => s.selected) ? (
                                         <><CheckSquare size={16} /> 取消全选</>
@@ -208,21 +210,21 @@ export default function SubmitBatchSkillModal({ onClose, onSubmitSuccess }: Subm
                                 </button>
                             </div>
 
-                            <div className="space-y-3 max-h-[50vh] overflow-y-auto pr-2">
+                            <div className="space-y-4 max-h-[50vh] overflow-y-auto pr-2">
                                 {detectedSkills.map((skill, index) => (
                                     <div
                                         key={index}
-                                        className={`flex items-start gap-3 p-4 rounded-xl border transition-colors ${skill.selected
-                                            ? 'border-zinc-900 dark:border-zinc-100 bg-zinc-50 dark:bg-zinc-900/50'
-                                            : 'border-zinc-200 dark:border-zinc-800 opacity-60'
+                                        className={`flex items-start gap-4 p-5 rounded-[1.5rem] transition-all duration-300 ${skill.selected
+                                            ? 'bg-bg-200 dark:bg-bg-300/20 shadow-sm ring-1 ring-accent-orange/30'
+                                            : 'bg-bg-200/50 dark:bg-bg-200/10 opacity-60'
                                             }`}
                                     >
                                         <button
                                             type="button"
                                             onClick={() => toggleSkillSelection(index)}
-                                            className="mt-1 flex-shrink-0 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+                                            className="mt-1 flex-shrink-0 text-text-200 hover:text-accent-orange transition-colors"
                                         >
-                                            {skill.selected ? <CheckSquare size={20} className="text-zinc-900 dark:text-zinc-100" /> : <Square size={20} />}
+                                            {skill.selected ? <CheckSquare size={20} className="text-accent-orange" /> : <Square size={20} />}
                                         </button>
                                         <div className="flex-1 space-y-2">
                                             <input
@@ -230,12 +232,12 @@ export default function SubmitBatchSkillModal({ onClose, onSubmitSuccess }: Subm
                                                 value={skill.name}
                                                 onChange={(e) => handleSkillNameChange(index, e.target.value)}
                                                 disabled={!skill.selected}
-                                                className="w-full px-2 py-1 -ml-2 bg-transparent border-transparent hover:border-zinc-200 focus:border-zinc-900 dark:hover:border-zinc-800 dark:focus:border-zinc-100 text-sm font-medium rounded outline-none transition-colors disabled:opacity-50"
+                                                className="w-full px-3 py-1.5 -ml-3 bg-transparent border-transparent hover:bg-white/50 focus:bg-white dark:hover:bg-bg-300/20 dark:focus:bg-bg-200 text-[15px] font-bold text-text-100 rounded-lg outline-none transition-colors disabled:opacity-50"
                                             />
-                                            <p className="text-xs text-zinc-500 line-clamp-2" title={skill.description}>
+                                            <p className="text-[13px] text-text-200 line-clamp-2 mt-1" title={skill.description}>
                                                 {skill.description || '无描述'}
                                             </p>
-                                            <div className="text-[10px] font-mono text-zinc-400 bg-zinc-100 dark:bg-zinc-900 inline-block px-1.5 py-0.5 rounded">
+                                            <div className="text-[11px] font-mono text-text-200 bg-bg-300/30 dark:bg-bg-100/10 inline-block px-2 py-1 rounded-md mt-1 font-bold">
                                                 {skill.path}
                                             </div>
                                         </div>
@@ -247,12 +249,12 @@ export default function SubmitBatchSkillModal({ onClose, onSubmitSuccess }: Subm
                 </div>
 
                 {/* Footer actions */}
-                <div className="p-6 flex items-center justify-end gap-3 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-950/50">
+                <div className="p-6 flex items-center justify-end gap-4 border-t border-bg-300/30 dark:border-white/10 bg-bg-100/50 dark:bg-bg-100/10">
                     <button
                         type="button"
                         onClick={onClose}
                         disabled={isAnalyzing || isSubmitting}
-                        className="px-5 py-2.5 text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors"
+                        className="px-6 py-3 text-[14px] font-bold text-text-200 hover:text-text-100 transition-colors"
                     >
                         取消
                     </button>
@@ -261,11 +263,11 @@ export default function SubmitBatchSkillModal({ onClose, onSubmitSuccess }: Subm
                             type="submit"
                             form="analyze-form"
                             disabled={isAnalyzing || !url}
-                            className="px-5 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-medium rounded-xl hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-zinc-900 dark:focus:ring-offset-zinc-950 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                            className="px-6 py-3 bg-accent-orange text-white text-[14px] font-bold rounded-2xl hover:bg-accent-orange/90 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-6px_rgba(255,140,66,0.5)] transition-all duration-300 focus:ring-4 focus:ring-accent-orange/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none flex items-center gap-2"
                         >
                             {isAnalyzing ? (
                                 <>
-                                    <Loader2 size={16} className="animate-spin" />
+                                    <Loader2 size={18} className="animate-spin" />
                                     解析仓库中...
                                 </>
                             ) : (
@@ -277,11 +279,11 @@ export default function SubmitBatchSkillModal({ onClose, onSubmitSuccess }: Subm
                             type="button"
                             onClick={handleSubmit}
                             disabled={isSubmitting || detectedSkills.filter(s => s.selected).length === 0}
-                            className="px-5 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-medium rounded-xl hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-zinc-900 dark:focus:ring-offset-zinc-950 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                            className="px-6 py-3 bg-accent-orange text-white text-[14px] font-bold rounded-2xl hover:bg-accent-orange/90 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-6px_rgba(255,140,66,0.5)] transition-all duration-300 focus:ring-4 focus:ring-accent-orange/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none flex items-center gap-2"
                         >
                             {isSubmitting ? (
                                 <>
-                                    <Loader2 size={16} className="animate-spin" />
+                                    <Loader2 size={18} className="animate-spin" />
                                     提交中...
                                 </>
                             ) : (

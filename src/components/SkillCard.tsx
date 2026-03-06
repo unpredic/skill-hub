@@ -20,17 +20,31 @@ export default function SkillCard({
     isSelected,
     onToggleSelect
 }: SkillCardProps) {
-    // Dynamically load the Lucide icon based on name, default to Package if not found
-    const IconComponent = skill.iconName && ((LucideIcons as unknown) as Record<string, React.ElementType>)[skill.iconName]
-        ? ((LucideIcons as unknown) as Record<string, React.ElementType>)[skill.iconName]
-        : LucideIcons.Package;
+    // Dynamically load the Lucide icon based on name, or assign a deterministic random one
+    const DEFAULT_ICONS = ['Package', 'Zap', 'Cpu', 'Layers', 'Boxes', 'Code', 'Terminal', 'Sparkles', 'Workflow', 'Braces', 'BoxSelect', 'Puzzle', 'Database', 'Globe', 'Layout', 'Settings', 'Shield', 'Smartphone', 'Wifi', 'Cloud', 'Activity', 'Aperture', 'Archive'];
+
+    // Simple string hash
+    let hash = 0;
+    const str = skill.id || skill.title || '';
+    for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const index = Math.abs(hash) % DEFAULT_ICONS.length;
+    const fallbackName = DEFAULT_ICONS[index];
+
+    const isDefaultOrEmpty = !skill.iconName || skill.iconName === 'Package';
+    const finalIconName = isDefaultOrEmpty ? fallbackName : skill.iconName;
+
+    const IconComponent = finalIconName && ((LucideIcons as unknown) as Record<string, React.ElementType>)[finalIconName]
+        ? ((LucideIcons as unknown) as Record<string, React.ElementType>)[finalIconName]
+        : ((LucideIcons as unknown) as Record<string, React.ElementType>)[fallbackName] || LucideIcons.Package;
 
     return (
         <div
-            className={`flex flex-col h-full bg-white dark:bg-zinc-900 border rounded-2xl shadow-sm transition-all duration-300 group ${isSelectionMode ? 'cursor-pointer' : ''
+            className={`flex flex-col h-full bg-bg-100/70 dark:bg-bg-100/10 backdrop-blur-xl rounded-[2rem] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-500 group overflow-hidden ${isSelectionMode ? 'cursor-pointer' : ''
                 } ${isSelected
-                    ? 'border-zinc-900 dark:border-zinc-100 ring-2 ring-zinc-900/10 dark:ring-white/10'
-                    : 'border-zinc-200 dark:border-zinc-800 hover:shadow-md hover:border-zinc-300 dark:hover:border-zinc-700'
+                    ? 'ring-2 ring-accent-orange shadow-[0_8px_30px_-4px_rgba(255,140,66,0.3)]'
+                    : 'hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.1)] hover:-translate-y-1.5 dark:hover:shadow-[0_20px_40px_-12px_rgba(255,255,255,0.05)]'
                 }`}
         >
             <Link
@@ -43,28 +57,30 @@ export default function SkillCard({
                 }}
                 className="flex-[1_0_auto] flex flex-col p-5 pb-4 focus:outline-none"
             >
-                <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center gap-3">
+                <div className="flex items-start gap-4 mb-3">
+                    <div className="flex items-center gap-3 shrink-0">
                         {isSelectionMode && (
-                            <div className={`w-5 h-5 rounded-full border flex items-center justify-center transition-colors ${isSelected
-                                ? 'bg-zinc-900 dark:bg-zinc-100 border-zinc-900 dark:border-zinc-100'
-                                : 'border-zinc-300 dark:border-zinc-700'
+                            <div className={`w-5 h-5 rounded-full flex items-center justify-center transition-colors ${isSelected
+                                ? 'bg-accent-orange text-white'
+                                : 'bg-bg-300/50 dark:bg-bg-300/20'
                                 }`}>
-                                {isSelected && <LucideIcons.Check size={12} className="text-white dark:text-zinc-900" />}
+                                {isSelected && <LucideIcons.Check size={12} className="text-white" />}
                             </div>
                         )}
-                        <div className="p-2.5 bg-zinc-100 dark:bg-zinc-800 rounded-xl text-zinc-900 dark:text-zinc-100 group-hover:scale-110 transition-transform duration-300">
+                        <div className="p-3 bg-accent-orange/10 dark:bg-accent-orange/20 rounded-2xl text-accent-orange group-hover:scale-110 transition-transform duration-500 ease-out">
                             <IconComponent size={24} strokeWidth={1.5} />
                         </div>
                     </div>
 
+                    <div className="flex-1 min-w-0 pt-2.5">
+                        <h3 className="text-[17px] font-bold text-text-100 leading-tight tracking-tight truncate group-hover:text-accent-orange transition-colors duration-300">
+                            {skill.title}
+                        </h3>
+                    </div>
                 </div>
 
-                <div className="flex-1">
-                    <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-2 leading-tight">
-                        {skill.title}
-                    </h3>
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3 leading-relaxed">
+                <div className="flex-1 mt-1">
+                    <p className="text-[14px] text-text-200 line-clamp-3 leading-relaxed">
                         {skill.description}
                     </p>
                 </div>
@@ -77,7 +93,7 @@ export default function SkillCard({
                             e.preventDefault();
                             onInstallClick(skill);
                         }}
-                        className="w-full py-2.5 flex items-center justify-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-xl font-medium text-sm hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-zinc-900 dark:focus:ring-white dark:focus:ring-offset-zinc-900"
+                        className="w-full py-3 flex items-center justify-center gap-2 bg-bg-200/50 dark:bg-bg-200/10 text-text-100 rounded-2xl font-medium text-sm hover:bg-accent-orange hover:text-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-orange group-hover:shadow-[0_8px_16px_-6px_rgba(255,140,66,0.3)]"
                     >
                         <LucideIcons.Terminal size={16} />
                         安装技能
