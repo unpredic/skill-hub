@@ -85,8 +85,8 @@ export default function SkillDetailPage() {
 
     if (isLoadingSkill) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-zinc-950">
-                <Loader2 className="w-8 h-8 animate-spin text-zinc-500" />
+            <div className="min-h-screen flex items-center justify-center bg-bg-100 dark:bg-zinc-950">
+                <Loader2 className="w-8 h-8 animate-spin text-accent-orange" />
             </div>
         );
     }
@@ -98,44 +98,44 @@ export default function SkillDetailPage() {
         : LucideIcons.Package;
 
     return (
-        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 font-sans transition-colors duration-300">
+        <div className="min-h-screen bg-bg-100 dark:bg-zinc-950 font-sans transition-colors duration-500 selection:bg-accent-orange/20 selection:text-accent-orange">
             {/* Header / Nav */}
-            <header className="sticky top-0 z-30 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex items-center justify-between py-4">
+            <header className="sticky top-0 z-40 bg-bg-100/70 dark:bg-zinc-950/70 backdrop-blur-xl border-b border-bg-300/30">
+                <div className="max-w-5xl mx-auto px-6 sm:px-8">
+                    <div className="flex items-center justify-between py-5">
                         <button
                             onClick={() => router.push('/')}
-                            className="flex items-center gap-2 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                            className="flex items-center gap-2 text-text-200 hover:text-text-100 transition-all duration-300 hover:-translate-x-1"
                         >
-                            <ArrowLeft size={20} />
-                            <span className="font-medium text-sm">返回</span>
+                            <ArrowLeft size={18} />
+                            <span className="font-bold text-sm tracking-tight">返回</span>
                         </button>
 
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-4">
                             {skill.gitLabUrl && (
                                 <a
                                     href={skill.gitLabUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 px-4 py-2 rounded-xl text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
+                                    className="flex items-center gap-2 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md border border-bg-300/30 text-text-200 px-5 py-2.5 rounded-2xl text-sm font-bold hover:bg-white/80 dark:hover:bg-zinc-800/80 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300"
                                 >
                                     <Github size={16} />
-                                    <span className="hidden sm:inline">View Repository</span>
+                                    <span className="hidden sm:inline">代码仓库</span>
                                 </a>
                             )}
                             <button
                                 onClick={handleDelete}
                                 disabled={isDeleting}
-                                className="flex items-center gap-2 bg-white dark:bg-zinc-900 border border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 px-4 py-2 rounded-xl text-sm font-medium hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="flex items-center gap-2 bg-red-500/10 border border-red-500/20 text-red-500 px-5 py-2.5 rounded-2xl text-sm font-bold hover:bg-red-500 hover:text-white hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed group"
                             >
-                                {isDeleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
-                                <span className="hidden sm:inline">{isDeleting ? '正在删除...' : '删除此技能'}</span>
+                                {isDeleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} className="group-hover:rotate-12 transition-transform" />}
+                                <span className="hidden sm:inline">{isDeleting ? '正在删除...' : '下架技能'}</span>
                             </button>
                             <button
                                 onClick={() => setIsInstallModalOpen(true)}
-                                className="flex items-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-4 py-2 rounded-xl text-sm font-medium hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors"
+                                className="flex items-center gap-2 bg-accent-orange text-white px-6 py-2.5 rounded-2xl text-sm font-bold shadow-lg shadow-accent-orange/20 hover:bg-accent-orange/90 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 active:scale-95"
                             >
-                                <Terminal size={16} />
+                                <Terminal size={17} />
                                 安装技能
                             </button>
                         </div>
@@ -144,45 +144,70 @@ export default function SkillDetailPage() {
             </header>
 
             {/* Main Content */}
-            <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+            <main className="max-w-5xl mx-auto px-6 sm:px-8 py-12 space-y-12">
                 {/* Hero section */}
-                <div className="flex items-start gap-6 border-b border-zinc-200 dark:border-zinc-800 pb-10">
-                    <div className="p-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl text-zinc-900 dark:text-zinc-100 shadow-sm shrink-0">
-                        <IconComponent size={48} strokeWidth={1.5} />
-                    </div>
-                    <div className="flex-1">
-                        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white mb-3">
-                            {skill.title}
-                        </h1>
-                        <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed max-w-2xl break-all">
-                            {skill.description}
-                        </p>
+                <div className="relative group">
+                    <div className="absolute -inset-1 bg-gradient-to-r from-accent-orange/20 to-primary-100/20 rounded-[3rem] blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                    <div className="relative flex flex-col md:flex-row items-center md:items-start gap-6 bg-bg-100/60 dark:bg-zinc-900/60 backdrop-blur-2xl border border-bg-300/30 p-8 md:p-10 rounded-[2rem] shadow-xl shadow-bg-300/10">
+                        <div className="p-5 md:p-6 bg-accent-orange/10 dark:bg-accent-orange/20 rounded-2xl text-accent-orange shadow-inner shrink-0 group-hover:scale-105 transition-transform duration-500 ease-out">
+                            <IconComponent size={48} strokeWidth={1.5} />
+                        </div>
+                        <div className="flex-1 text-center md:text-left pt-1">
+                            <h1 className="text-2xl md:text-4xl font-black text-text-100 mb-3 tracking-tighter leading-tight">
+                                {skill.title}
+                            </h1>
+                            <p className="text-base md:text-lg text-text-200 mb-5 leading-relaxed max-w-2xl font-medium tracking-tight break-words">
+                                {skill.description}
+                            </p>
 
-                        <div className="flex flex-wrap items-center gap-4 text-sm font-semibold">
-                            {skill.targetApps.map(app => (
-                                <span key={app} className="px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 rounded-md">
-                                    {app}
-                                </span>
-                            ))}
+                            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                                {skill.targetApps.map(app => (
+                                    <span key={app} className="px-3 py-1 bg-bg-200 dark:bg-zinc-800 text-text-100 rounded-lg text-[10px] font-black tracking-wider uppercase border border-bg-300/20">
+                                        {app}
+                                    </span>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 {/* Markdown Readme */}
-                <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 shadow-sm min-h-[300px] relative">
+                <div className="bg-bg-100/50 dark:bg-zinc-900/50 backdrop-blur-xl border border-bg-300/30 rounded-[2.5rem] p-8 md:p-12 shadow-2xl shadow-bg-300/5 min-h-[400px] relative transition-all duration-500 group">
+                    <div className="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-40 transition-opacity">
+                        <LucideIcons.FileText size={40} className="text-bg-300" />
+                    </div>
+
                     {isLoadingReadme ? (
-                        <div className="absolute inset-0 flex flex-col items-center justify-center text-zinc-500 gap-4">
-                            <Loader2 className="w-8 h-8 animate-spin" />
-                            <p className="text-sm font-medium animate-pulse">正在从远端 Git 仓库动态拉取文档，请稍候...</p>
+                        <div className="absolute inset-0 flex flex-col items-center justify-center space-y-6">
+                            <div className="relative">
+                                <div className="w-12 h-12 border-4 border-bg-300/20 border-t-accent-orange rounded-full animate-spin"></div>
+                                <div className="absolute inset-0 w-12 h-12 border-4 border-accent-orange/20 rounded-full"></div>
+                            </div>
+                            <div className="text-center">
+                                <p className="text-text-100 font-bold tracking-tight">拉取技术文档中</p>
+                                <p className="text-text-200 text-sm mt-1">正在连接 Git 仓库节点...</p>
+                            </div>
                         </div>
                     ) : (
-                        <article className="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-bold prose-a:text-blue-600 dark:prose-a:text-blue-400 hover:prose-a:text-blue-500 prose-img:rounded-xl">
+                        <article className="prose prose-zinc dark:prose-invert max-w-none 
+                            prose-headings:text-text-100 prose-headings:font-black prose-headings:tracking-tighter
+                            prose-p:text-text-200 prose-p:leading-relaxed prose-p:tracking-tight
+                            prose-a:text-accent-orange prose-a:font-bold prose-a:no-underline hover:prose-a:underline
+                            prose-strong:text-text-100 prose-strong:font-black
+                            prose-code:text-accent-orange prose-code:bg-accent-orange/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
+                            prose-pre:bg-bg-200/50 dark:prose-pre:bg-zinc-800/50 prose-pre:border prose-pre:border-bg-300/30 prose-pre:rounded-2xl
+                            prose-img:rounded-[2rem] prose-img:shadow-2xl
+                            prose-li:text-text-200
+                        ">
                             {readme ? (
                                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
                                     {readme}
                                 </ReactMarkdown>
                             ) : (
-                                <p className="text-zinc-500 italic">该仓库暂无 README 或 SKILL.MD 说明文档。</p>
+                                <div className="flex flex-col items-center justify-center py-20 opacity-40">
+                                    <LucideIcons.SearchX size={48} className="mb-4" />
+                                    <p className="text-xl font-bold italic tracking-tight">暂无详细说明文档</p>
+                                </div>
                             )}
                         </article>
                     )}
