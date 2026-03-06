@@ -3,13 +3,19 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Plus, Layers, Settings2, Trash2, X as CloseIcon, Loader2, Check } from 'lucide-react';
 import SkillCard from '@/components/SkillCard';
+import PromptCard from '@/components/PromptCard';
 import SkillDetailModal from '@/components/SkillDetailModal';
 import SubmitSkillModal from '@/components/SubmitSkillModal';
 import SubmitBatchSkillModal from '@/components/SubmitBatchSkillModal';
+import SubmitPromptModal from '@/components/SubmitPromptModal';
 import { Skill } from '@/data/mockSkills';
+import { mockPrompts, PromptSkill } from '@/data/promptSkills';
 
 export default function Home() {
+  // Main content states
+  const [activeTab, setActiveTab] = useState<'skills' | 'prompts'>('skills');
   const [skills, setSkills] = useState<Skill[]>([]);
+  const [prompts, setPrompts] = useState<PromptSkill[]>(mockPrompts);
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
@@ -22,25 +28,32 @@ export default function Home() {
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
   const [isBatchSubmitModalOpen, setIsBatchSubmitModalOpen] = useState(false);
+  const [isPromptSubmitModalOpen, setIsPromptSubmitModalOpen] = useState(false);
 
   useEffect(() => {
-    fetchSkills();
-  }, []);
+    // 模拟从 API 获取数据
+    const fetchData = async () => {
+      try {
+        setIsLoading(true);
+        const [skillsRes, promptsRes] = await Promise.all([
+          fetch('/api/skills'),
+          fetch('/api/prompts')
+        ]);
 
-  const fetchSkills = async () => {
-    try {
-      setIsLoading(true);
-      const res = await fetch('/api/skills');
-      if (res.ok) {
-        const data = await res.json();
-        setSkills(data);
+        const skillsData = await skillsRes.json();
+        const promptsData = await promptsRes.json();
+
+        setSkills(skillsData);
+        setPrompts(promptsData);
+      } catch (error) {
+        console.error('Failed to fetch data:', error);
+      } finally {
+        setIsLoading(false);
       }
-    } catch (error) {
-      console.error('Failed to fetch skills:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+    };
+
+    fetchData();
+  }, []);
 
   const handleInstallClick = (skill: Skill) => {
     if (isSelectionMode) return;
@@ -62,12 +75,14 @@ export default function Home() {
   const handleBatchDelete = async () => {
     if (selectedIds.size === 0) return;
 
-    const confirmed = window.confirm(`确定要永久删除选中的 ${selectedIds.size} 个技能吗？此操作不可逆。`);
+    const typeName = activeTab === 'skills' ? '技能' : '提示词';
+    const confirmed = window.confirm(`确定要永久删除选中的 ${selectedIds.size} 个${typeName}吗？此操作不可逆。`);
     if (!confirmed) return;
 
     setIsBatchDeleting(true);
     try {
-      const response = await fetch('/api/skills/batch/delete', {
+      const apiUrl = activeTab === 'skills' ? '/api/skills/batch/delete' : '/api/prompts/batch/delete';
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ids: Array.from(selectedIds) })
@@ -76,7 +91,11 @@ export default function Home() {
       if (!response.ok) throw new Error('批量删除失败');
 
       const data = await response.json();
-      setSkills(prev => prev.filter(skill => !selectedIds.has(skill.id)));
+      if (activeTab === 'skills') {
+        setSkills(prev => prev.filter(skill => !selectedIds.has(skill.id)));
+      } else {
+        setPrompts(prev => prev.filter(prompt => !selectedIds.has(prompt.id)));
+      }
       setSelectedIds(new Set());
       setIsSelectionMode(false);
       alert(data.message);
@@ -94,10 +113,11 @@ export default function Home() {
   };
 
   const handleSelectAll = () => {
-    if (selectedIds.size === filteredSkills.length) {
+    const currentItems = activeTab === 'skills' ? filteredSkills : filteredPrompts;
+    if (selectedIds.size === currentItems.length) {
       setSelectedIds(new Set());
     } else {
-      setSelectedIds(new Set(filteredSkills.map(s => s.id)));
+      setSelectedIds(new Set(currentItems.map(s => s.id)));
     }
   };
 
@@ -109,9 +129,19 @@ export default function Home() {
     setSkills(prev => [...newSkills, ...prev]);
   };
 
+  const handlePromptSubmitSuccess = (newPrompt: PromptSkill) => {
+    setPrompts(prev => [newPrompt, ...prev]);
+  };
+
   const filteredSkills = skills.filter(skill => {
     return skill.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       skill.description.toLowerCase().includes(searchQuery.toLowerCase());
+  });
+
+  const filteredPrompts = prompts.filter(prompt => {
+    return prompt.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      prompt.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      prompt.content.toLowerCase().includes(searchQuery.toLowerCase());
   });
 
   return (
@@ -119,27 +149,53 @@ export default function Home() {
       {/* Header */}
       <header className="sticky top-0 z-30 bg-bg-100/80 dark:bg-bg-100/20 backdrop-blur-2xl border-b border-bg-300/30 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between py-4 gap-4">
-            {/* Left: Logo */}
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="w-10 h-10 bg-accent-orange/10 dark:bg-accent-orange/20 rounded-xl flex items-center justify-center">
-                <span className="text-accent-orange font-bold text-xl">S</span>
+          <div className="flex items-center py-4 gap-8">
+            {/* Left: Brand & Tabs */}
+            <div className="flex items-center gap-8 shrink-0">
+              <div className="flex items-center gap-3 group cursor-pointer">
+                <div className="w-10 h-10 bg-accent-orange/10 rounded-xl flex items-center justify-center group-hover:bg-accent-orange/20 transition-colors duration-300">
+                  <span className="text-accent-orange font-black text-xl italic">S</span>
+                </div>
+                <h1 className="text-xl font-black text-text-100 tracking-tighter group-hover:text-accent-orange transition-colors duration-300">
+                  Inner-Skill-Hub
+                </h1>
               </div>
-              <h1 className="text-xl font-bold text-text-100 tracking-tight hidden md:block">Inner-Skill-Hub</h1>
+
+              {/* Navigation Tabs - Moved here for stability */}
+              <div className="flex bg-bg-200 dark:bg-bg-300/20 p-1 rounded-2xl">
+                <button
+                  onClick={() => { setActiveTab('skills'); exitSelectionMode(); }}
+                  className={`px-6 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'skills'
+                    ? 'bg-bg-100 dark:bg-white/10 text-accent-orange shadow-sm'
+                    : 'text-text-200 hover:text-text-100'
+                    }`}
+                >
+                  技能
+                </button>
+                <button
+                  onClick={() => { setActiveTab('prompts'); exitSelectionMode(); }}
+                  className={`px-6 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'prompts'
+                    ? 'bg-bg-100 dark:bg-white/10 text-accent-orange shadow-sm'
+                    : 'text-text-200 hover:text-text-100'
+                    }`}
+                >
+                  提示词
+                </button>
+              </div>
             </div>
 
-            {/* Center: Search Bar */}
-            <div className="flex-1 max-w-xl px-2">
-              <div className="relative group">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-text-200 group-focus-within:text-accent-orange transition-colors" size={18} />
-                <input
-                  type="text"
-                  placeholder="搜索技能..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-11 pr-5 py-2.5 bg-bg-200 dark:bg-bg-200/20 border-transparent text-sm md:text-[15px] font-medium rounded-full text-text-100 placeholder:text-text-200/50 focus:outline-none focus:ring-2 focus:ring-accent-orange/50 transition-all shadow-inner"
-                />
+            {/* Middle: Search Box */}
+            <div className="flex-1 max-w-2xl relative group">
+              <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                <Search size={18} className="text-text-200 group-focus-within:text-accent-orange transition-colors duration-300" />
               </div>
+              <input
+                type="text"
+                placeholder={activeTab === 'skills' ? "搜索技能仓库..." : "搜索提示词..."}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-bg-200/50 dark:bg-bg-300/10 border-none focus:ring-2 focus:ring-accent-orange/30 text-text-100 pl-11 pr-4 py-2.5 rounded-2xl text-[15px] font-medium transition-all duration-300 placeholder:text-text-200/60"
+              />
             </div>
 
             {/* Right: Actions */}
@@ -152,23 +208,25 @@ export default function Home() {
                   }`}
               >
                 <Settings2 size={16} />
-                <span className="hidden lg:inline">{isSelectionMode ? '退出管理' : '管理技能'}</span>
+                <span className="hidden lg:inline">{isSelectionMode ? '退出管理' : (activeTab === 'skills' ? '管理技能' : '管理提示词')}</span>
               </button>
+              {activeTab === 'skills' && (
+                <button
+                  onClick={() => setIsBatchSubmitModalOpen(true)}
+                  className="flex items-center justify-center gap-2 bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-bg-300/50 hover:text-accent-orange px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-bold transition-all duration-300"
+                  title="批量提交"
+                >
+                  <Layers size={16} />
+                  <span className="hidden lg:inline">批量提交</span>
+                </button>
+              )}
               <button
-                onClick={() => setIsBatchSubmitModalOpen(true)}
-                className="flex items-center justify-center gap-2 bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-bg-300/50 hover:text-accent-orange px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-bold transition-all duration-300"
-                title="批量提交"
-              >
-                <Layers size={16} />
-                <span className="hidden lg:inline">批量提交</span>
-              </button>
-              <button
-                onClick={() => setIsSubmitModalOpen(true)}
+                onClick={() => activeTab === 'skills' ? setIsSubmitModalOpen(true) : setIsPromptSubmitModalOpen(true)}
                 className="flex items-center justify-center gap-2 bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-accent-orange hover:text-white px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-bold transition-all duration-300 hover:shadow-[0_4px_12px_rgba(255,140,66,0.3)] hover:-translate-y-0.5"
-                title="单个提交"
+                title={activeTab === 'skills' ? "单个提交技能" : "提交提示词"}
               >
                 <Plus size={16} />
-                <span className="hidden lg:inline">单个提交</span>
+                <span className="hidden lg:inline">{activeTab === 'skills' ? '单个提交' : '提交提示词'}</span>
               </button>
             </div>
           </div>
@@ -183,27 +241,39 @@ export default function Home() {
               <div key={i} className="h-64 bg-zinc-200 dark:bg-zinc-800 rounded-2xl w-full"></div>
             ))}
           </div>
-        ) : filteredSkills.length > 0 ? (
+        ) : (activeTab === 'skills' ? filteredSkills : filteredPrompts).length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filteredSkills.map(skill => (
-              <SkillCard
-                key={skill.id}
-                skill={skill}
-                onInstallClick={handleInstallClick}
-                isSelectionMode={isSelectionMode}
-                isSelected={selectedIds.has(skill.id)}
-                onToggleSelect={toggleSelectSkill}
-              />
-            ))}
+            {activeTab === 'skills' ? (
+              filteredSkills.map(skill => (
+                <SkillCard
+                  key={skill.id}
+                  skill={skill}
+                  onInstallClick={handleInstallClick}
+                  isSelectionMode={isSelectionMode}
+                  isSelected={selectedIds.has(skill.id)}
+                  onToggleSelect={toggleSelectSkill}
+                />
+              ))
+            ) : (
+              filteredPrompts.map(prompt => (
+                <PromptCard
+                  key={prompt.id}
+                  prompt={prompt}
+                  isSelectionMode={isSelectionMode}
+                  isSelected={selectedIds.has(prompt.id)}
+                  onToggleSelect={toggleSelectSkill}
+                />
+              ))
+            )}
           </div>
         ) : (
           <div className="flex flex-col items-center justify-center py-24 text-center">
             <div className="w-20 h-20 bg-bg-200 dark:bg-bg-300/20 shadow-inner rounded-3xl flex items-center justify-center mb-5 hover:-translate-y-1 transition-transform duration-500">
               <Search size={36} className="text-text-200" />
             </div>
-            <h3 className="text-xl font-bold text-text-100 mb-2">未找到技能</h3>
+            <h3 className="text-xl font-bold text-text-100 mb-2">未找到匹配项</h3>
             <p className="text-text-200 text-[15px] max-w-sm font-medium">
-              按您的搜索和筛选条件，未能找到匹配的技能仓库。尝试调整搜索词或提交新的技能。
+              按您的搜索和筛选条件，未能找到匹配的{activeTab === 'skills' ? '技能仓库' : '提示词'}。尝试调整搜索词或提交新内容。
             </p>
           </div>
         )}
@@ -231,6 +301,13 @@ export default function Home() {
         />
       )}
 
+      {isPromptSubmitModalOpen && (
+        <SubmitPromptModal
+          onClose={() => setIsPromptSubmitModalOpen(false)}
+          onSubmitSuccess={handlePromptSubmitSuccess}
+        />
+      )}
+
       {/* Floating Batch Action Bar */}
       {isSelectionMode && (
         <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 animate-in slide-in-from-bottom-5 duration-500 w-full max-w-lg px-4">
@@ -240,11 +317,11 @@ export default function Home() {
                 onClick={handleSelectAll}
                 className="flex items-center gap-2 group transition-opacity hover:opacity-80"
               >
-                <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all duration-300 ${selectedIds.size === filteredSkills.length && filteredSkills.length > 0
+                <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all duration-300 ${selectedIds.size === (activeTab === 'skills' ? filteredSkills : filteredPrompts).length && (activeTab === 'skills' ? filteredSkills : filteredPrompts).length > 0
                   ? 'bg-accent-orange border-transparent'
                   : 'border-text-200/30 bg-bg-200/50'
                   }`}>
-                  {selectedIds.size === filteredSkills.length && filteredSkills.length > 0 && (
+                  {selectedIds.size === (activeTab === 'skills' ? filteredSkills : filteredPrompts).length && (activeTab === 'skills' ? filteredSkills : filteredPrompts).length > 0 && (
                     <Check size={14} className="text-white" strokeWidth={3} />
                   )}
                 </div>
