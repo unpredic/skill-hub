@@ -268,9 +268,9 @@ function HomeContent() {
           <div className="flex items-center gap-2 mb-8 overflow-x-auto pb-2 custom-scrollbar no-scrollbar">
             <button
               onClick={() => setSelectedTag(null)}
-              className={`flex-shrink-0 px-6 py-2 rounded-full text-[13px] font-bold transition-all duration-300 ${selectedTag === null
-                ? 'bg-accent-200 text-white shadow-lg shadow-accent-200/20'
-                : 'bg-bg-200 dark:bg-bg-300/10 text-text-200 hover:bg-bg-300/50 hover:text-accent-200'
+              className={`flex-shrink-0 px-6 py-2 rounded-full text-[13px] font-bold transition-all duration-300 border ${selectedTag === null
+                ? 'bg-accent-200/15 text-accent-200 border-accent-200/30 shadow-[0_0_20px_-5px_rgba(255,236,218,0.2)]'
+                : 'bg-bg-200/50 dark:bg-bg-300/10 text-text-200 border-transparent hover:bg-bg-300/50 hover:text-accent-200'
                 }`}
             >
               全部
@@ -279,9 +279,9 @@ function HomeContent() {
               <button
                 key={tag}
                 onClick={() => setSelectedTag(tag)}
-                className={`flex-shrink-0 px-6 py-2 rounded-full text-[13px] font-bold transition-all duration-300 ${selectedTag === tag
-                  ? 'bg-accent-200 text-white shadow-lg shadow-accent-200/20'
-                  : 'bg-bg-200 dark:bg-bg-300/10 text-text-200 hover:bg-bg-300/50 hover:text-accent-200'
+                className={`flex-shrink-0 px-6 py-2 rounded-full text-[13px] font-bold transition-all duration-300 border ${selectedTag === tag
+                  ? 'bg-accent-200/15 text-accent-200 border-accent-200/30 shadow-[0_0_20px_-5px_rgba(255,236,218,0.2)]'
+                  : 'bg-bg-200/50 dark:bg-bg-300/10 text-text-200 border-transparent hover:bg-bg-300/50 hover:text-accent-200'
                   }`}
               >
                 {tag}

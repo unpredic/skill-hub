@@ -101,7 +101,7 @@ export default function SkillCard({
                             e.preventDefault();
                             onInstallClick(skill);
                         }}
-                        className="w-full py-3 flex items-center justify-center gap-2 bg-bg-200/50 dark:bg-bg-200/10 text-text-100 rounded-2xl font-medium text-sm hover:bg-accent-200 hover:text-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-200 group-hover:shadow-[0_8px_16px_-6px_rgba(255,140,66,0.3)]"
+                        className="w-full py-3 flex items-center justify-center gap-2 bg-bg-200/50 dark:bg-bg-200/10 text-text-100 rounded-2xl font-medium text-sm hover:bg-accent-200/20 hover:text-accent-200 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-200 group-hover:shadow-[0_8px_16px_-6px_rgba(255,140,66,0.15)]"
                     >
                         <LucideIcons.Terminal size={16} />
                         安装技能

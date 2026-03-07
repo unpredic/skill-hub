@@ -22,8 +22,24 @@ export default function PromptCard({
 }: PromptCardProps) {
     const [copied, setCopied] = useState(false);
 
-    // 动态图标逻辑
-    const IconComponent = (LucideIcons as unknown as Record<string, React.ElementType>)[prompt.iconName || 'MessageSquare'] || LucideIcons.MessageSquare;
+    // Dynamically load the Lucide icon based on name, or assign a deterministic random one
+    const DEFAULT_ICONS = ['MessageSquare', 'Sparkles', 'Zap', 'Cpu', 'Layers', 'Boxes', 'Code', 'Terminal', 'Workflow', 'Braces', 'BoxSelect', 'Puzzle', 'Database', 'Globe', 'Layout', 'Settings', 'Shield', 'Smartphone', 'Wifi', 'Cloud', 'Activity', 'Aperture', 'Archive'];
+
+    // Simple string hash
+    let hash = 0;
+    const str = prompt.id || prompt.title || '';
+    for (let i = 0; i < str.length; i++) {
+        hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    }
+    const index = Math.abs(hash) % DEFAULT_ICONS.length;
+    const fallbackName = DEFAULT_ICONS[index];
+
+    const isDefaultOrEmpty = !prompt.iconName || prompt.iconName === 'MessageSquare' || prompt.iconName === 'Sparkles';
+    const finalIconName = isDefaultOrEmpty ? fallbackName : prompt.iconName;
+
+    const IconComponent = finalIconName && ((LucideIcons as unknown) as Record<string, React.ElementType>)[finalIconName]
+        ? ((LucideIcons as unknown) as Record<string, React.ElementType>)[finalIconName]
+        : ((LucideIcons as unknown) as Record<string, React.ElementType>)[fallbackName] || LucideIcons.MessageSquare;
 
     const handleCopy = async (e: React.MouseEvent) => {
         e.preventDefault();
@@ -103,7 +119,7 @@ export default function PromptCard({
                         onClick={handleCopy}
                         className={`w-full py-3 flex items-center justify-center gap-2 rounded-2xl font-medium text-sm transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-200 group-hover:shadow-[0_8px_16px_-6px_rgba(255,140,66,0.3)] ${copied
                             ? 'bg-emerald-500 text-white'
-                            : 'bg-bg-200/50 dark:bg-bg-200/10 text-text-100 hover:bg-accent-200 hover:text-white'
+                            : 'bg-bg-200/50 dark:bg-bg-200/10 text-text-100 hover:bg-accent-200/20 hover:text-accent-200'
                             }`}
                     >
                         {copied ? (
