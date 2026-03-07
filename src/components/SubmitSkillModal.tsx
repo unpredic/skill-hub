@@ -100,15 +100,15 @@ export default function SubmitSkillModal({ onClose, onSubmitSuccess }: SubmitSki
                 <div className="flex items-center justify-between p-7 border-b border-bg-300/30 dark:border-white/10">
                     <div>
                         <h2 className="text-xl font-bold text-text-100 flex items-center gap-3">
-                            <div className="p-2 bg-accent-orange/10 dark:bg-accent-orange/20 rounded-xl">
-                                <Send size={20} className="text-accent-orange" />
+                            <div className="p-2 bg-accent-200/10 dark:bg-accent-200/20 rounded-xl">
+                                <Send size={20} className="text-accent-200" />
                             </div>
                             单个提交
                         </h2>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-3 text-text-200 hover:text-accent-orange bg-bg-200 hover:bg-bg-300 dark:bg-bg-200/10 dark:hover:bg-bg-300/20 rounded-2xl transition-all duration-300"
+                        className="p-3 text-text-200 hover:text-accent-200 bg-bg-200 hover:bg-bg-300 dark:bg-bg-200/10 dark:hover:bg-bg-300/20 rounded-2xl transition-all duration-300"
                     >
                         <X size={20} />
                     </button>
@@ -126,11 +126,11 @@ export default function SubmitSkillModal({ onClose, onSubmitSuccess }: SubmitSki
                         {/* Git URL */}
                         <div className="space-y-2">
                             <label className="text-[14px] font-bold text-text-100 ml-1">
-                                GitLab/Git 仓库链接 <span className="text-accent-orange">*</span>
+                                GitLab/Git 仓库链接 <span className="text-accent-200">*</span>
                             </label>
                             <div className="relative group">
                                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                    <LinkIcon size={18} className="text-text-200 group-focus-within:text-accent-orange transition-colors" />
+                                    <LinkIcon size={18} className="text-text-200 group-focus-within:text-accent-200 transition-colors" />
                                 </div>
                                 <input
                                     type="url"
@@ -138,12 +138,12 @@ export default function SubmitSkillModal({ onClose, onSubmitSuccess }: SubmitSki
                                     onChange={(e) => setUrl(e.target.value)}
                                     onBlur={handleUrlBlur}
                                     placeholder="https://gitlab.example.com/..."
-                                    className="w-full pl-11 pr-11 py-3.5 bg-bg-200 dark:bg-bg-200/20 text-text-100 text-[15px] font-medium rounded-2xl focus:ring-2 focus:ring-accent-orange/50 outline-none transition-all placeholder:text-text-200/50 shadow-inner"
+                                    className="w-full pl-11 pr-11 py-3.5 bg-bg-200 dark:bg-bg-200/20 text-text-100 text-[15px] font-medium rounded-2xl focus:ring-2 focus:ring-accent-200/50 outline-none transition-all placeholder:text-text-200/50 shadow-inner"
                                     required
                                 />
                                 {isFetchingInfo && (
                                     <div className="absolute inset-y-0 right-0 pr-4 flex items-center">
-                                        <Loader2 size={18} className="text-accent-orange animate-spin" />
+                                        <Loader2 size={18} className="text-accent-200 animate-spin" />
                                     </div>
                                 )}
                             </div>
@@ -162,7 +162,7 @@ export default function SubmitSkillModal({ onClose, onSubmitSuccess }: SubmitSki
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
                                 placeholder="例如: Vue3 Component Generator"
-                                className="w-full px-5 py-3.5 bg-bg-200 dark:bg-bg-200/20 text-text-100 text-[15px] font-medium rounded-2xl focus:ring-2 focus:ring-accent-orange/50 outline-none transition-all placeholder:text-text-200/50 shadow-inner"
+                                className="w-full px-5 py-3.5 bg-bg-200 dark:bg-bg-200/20 text-text-100 text-[15px] font-medium rounded-2xl focus:ring-2 focus:ring-accent-200/50 outline-none transition-all placeholder:text-text-200/50 shadow-inner"
                             />
                         </div>
 
@@ -176,7 +176,7 @@ export default function SubmitSkillModal({ onClose, onSubmitSuccess }: SubmitSki
                                 onChange={(e) => setDescription(e.target.value)}
                                 placeholder="描述这个技能的功能..."
                                 rows={3}
-                                className="w-full px-5 py-4 bg-bg-200 dark:bg-bg-200/20 text-text-100 text-[15px] font-medium rounded-[1.25rem] focus:ring-2 focus:ring-accent-orange/50 outline-none transition-all resize-none placeholder:text-text-200/50 shadow-inner"
+                                className="w-full px-5 py-4 bg-bg-200 dark:bg-bg-200/20 text-text-100 text-[15px] font-medium rounded-[1.25rem] focus:ring-2 focus:ring-accent-200/50 outline-none transition-all resize-none placeholder:text-text-200/50 shadow-inner"
                             />
                         </div>
                     </div>
@@ -194,7 +194,7 @@ export default function SubmitSkillModal({ onClose, onSubmitSuccess }: SubmitSki
                         <button
                             type="submit"
                             disabled={isSubmitting || isFetchingInfo}
-                            className="px-6 py-3 bg-accent-orange text-white text-[14px] font-bold rounded-2xl hover:bg-accent-orange/90 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-6px_rgba(255,140,66,0.5)] transition-all duration-300 focus:ring-4 focus:ring-accent-orange/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none flex items-center gap-2"
+                            className="px-6 py-3 bg-accent-200 text-white text-[14px] font-bold rounded-2xl hover:bg-accent-200/90 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-6px_rgba(255,140,66,0.5)] transition-all duration-300 focus:ring-4 focus:ring-accent-200/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none flex items-center gap-2"
                         >
                             {isSubmitting ? (
                                 <>

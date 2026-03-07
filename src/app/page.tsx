@@ -11,8 +11,9 @@ import SubmitBatchSkillModal from '@/components/SubmitBatchSkillModal';
 import SubmitPromptModal from '@/components/SubmitPromptModal';
 import { Skill } from '@/data/mockSkills';
 import { mockPrompts, PromptSkill } from '@/data/promptSkills';
+import { Suspense } from 'react';
 
-export default function Home() {
+function HomeContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -22,6 +23,8 @@ export default function Home() {
   const [prompts, setPrompts] = useState<PromptSkill[]>(mockPrompts);
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [availableTags, setAvailableTags] = useState<string[]>([]);
 
   // Management states
   const [isSelectionMode, setIsSelectionMode] = useState(false);
@@ -39,16 +42,19 @@ export default function Home() {
     const fetchData = async () => {
       try {
         setIsLoading(true);
-        const [skillsRes, promptsRes] = await Promise.all([
+        const [skillsRes, promptsRes, tagsRes] = await Promise.all([
           fetch('/api/skills'),
-          fetch('/api/prompts')
+          fetch('/api/prompts'),
+          fetch('/api/tags')
         ]);
 
         const skillsData = await skillsRes.json();
         const promptsData = await promptsRes.json();
+        const tagsData = await tagsRes.ok ? await tagsRes.json() : [];
 
         setSkills(skillsData);
         setPrompts(promptsData);
+        setAvailableTags(tagsData);
       } catch (error) {
         console.error('Failed to fetch data:', error);
       } finally {
@@ -156,9 +162,13 @@ export default function Home() {
 
   const filteredPrompts = prompts
     .filter(prompt => {
-      return prompt.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      const matchesSearch = prompt.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         prompt.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         prompt.content.toLowerCase().includes(searchQuery.toLowerCase());
+
+      const matchesTag = !selectedTag || prompt.tag === selectedTag;
+
+      return matchesSearch && matchesTag;
     })
     .sort((a, b) => (b.views || 0) - (a.views || 0)); // 默认按浏览量从高到低排序
 
@@ -171,10 +181,10 @@ export default function Home() {
             {/* Left: Brand & Tabs */}
             <div className="flex items-center gap-8 shrink-0">
               <div className="flex items-center gap-3 group cursor-pointer">
-                <div className="w-10 h-10 bg-accent-orange/10 rounded-xl flex items-center justify-center group-hover:bg-accent-orange/20 transition-colors duration-300">
-                  <span className="text-accent-orange font-black text-xl italic">S</span>
+                <div className="w-10 h-10 bg-accent-200/10 rounded-xl flex items-center justify-center group-hover:bg-accent-200/20 transition-colors duration-300">
+                  <span className="text-accent-200 font-black text-xl italic">S</span>
                 </div>
-                <h1 className="text-xl font-black text-text-100 tracking-tighter group-hover:text-accent-orange transition-colors duration-300">
+                <h1 className="text-xl font-black text-text-100 tracking-tighter group-hover:text-accent-200 transition-colors duration-300">
                   Inner-Skill-Hub
                 </h1>
               </div>
@@ -184,7 +194,7 @@ export default function Home() {
                 <button
                   onClick={() => handleTabChange('skills')}
                   className={`px-6 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'skills'
-                    ? 'bg-bg-100 dark:bg-white/10 text-accent-orange shadow-sm'
+                    ? 'bg-bg-100 dark:bg-white/10 text-accent-200 shadow-sm'
                     : 'text-text-200 hover:text-text-100'
                     }`}
                 >
@@ -193,7 +203,7 @@ export default function Home() {
                 <button
                   onClick={() => handleTabChange('prompts')}
                   className={`px-6 py-2 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'prompts'
-                    ? 'bg-bg-100 dark:bg-white/10 text-accent-orange shadow-sm'
+                    ? 'bg-bg-100 dark:bg-white/10 text-accent-200 shadow-sm'
                     : 'text-text-200 hover:text-text-100'
                     }`}
                 >
@@ -205,14 +215,14 @@ export default function Home() {
             {/* Middle: Search Box */}
             <div className="flex-1 max-w-2xl relative group">
               <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-                <Search size={18} className="text-text-200 group-focus-within:text-accent-orange transition-colors duration-300" />
+                <Search size={18} className="text-text-200 group-focus-within:text-accent-200 transition-colors duration-300" />
               </div>
               <input
                 type="text"
                 placeholder={activeTab === 'skills' ? "搜索技能仓库..." : "搜索提示词..."}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-bg-200/50 dark:bg-bg-300/10 border-none focus:ring-2 focus:ring-accent-orange/30 text-text-100 pl-11 pr-4 py-2.5 rounded-2xl text-[15px] font-medium transition-all duration-300 placeholder:text-text-200/60"
+                className="w-full bg-bg-200/50 dark:bg-bg-300/10 border-none focus:ring-2 focus:ring-accent-200/30 text-text-100 pl-11 pr-4 py-2.5 rounded-2xl text-[15px] font-medium transition-all duration-300 placeholder:text-text-200/60"
               />
             </div>
 
@@ -221,8 +231,8 @@ export default function Home() {
               <button
                 onClick={() => setIsSelectionMode(!isSelectionMode)}
                 className={`flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-bold transition-all duration-300 ${isSelectionMode
-                  ? 'bg-accent-orange text-white shadow-[0_4px_12px_rgba(255,140,66,0.3)]'
-                  : 'bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-bg-300/50 hover:text-accent-orange dark:hover:bg-bg-300/40'
+                  ? 'bg-accent-200 text-white shadow-[0_4px_12px_rgba(255,140,66,0.3)]'
+                  : 'bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-bg-300/50 hover:text-accent-200 dark:hover:bg-bg-300/40'
                   }`}
               >
                 <Settings2 size={16} />
@@ -231,7 +241,7 @@ export default function Home() {
               {activeTab === 'skills' && (
                 <button
                   onClick={() => setIsBatchSubmitModalOpen(true)}
-                  className="flex items-center justify-center gap-2 bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-bg-300/50 hover:text-accent-orange px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-bold transition-all duration-300"
+                  className="flex items-center justify-center gap-2 bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-bg-300/50 hover:text-accent-200 px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-bold transition-all duration-300"
                   title="批量提交"
                 >
                   <Layers size={16} />
@@ -240,7 +250,7 @@ export default function Home() {
               )}
               <button
                 onClick={() => activeTab === 'skills' ? setIsSubmitModalOpen(true) : setIsPromptSubmitModalOpen(true)}
-                className="flex items-center justify-center gap-2 bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-accent-orange hover:text-white px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-bold transition-all duration-300 hover:shadow-[0_4px_12px_rgba(255,140,66,0.3)] hover:-translate-y-0.5"
+                className="flex items-center justify-center gap-2 bg-bg-200 dark:bg-bg-300/20 text-text-200 hover:bg-accent-200 hover:text-white px-4 sm:px-5 py-2.5 rounded-full text-[14px] font-bold transition-all duration-300 hover:shadow-[0_4px_12px_rgba(255,140,66,0.3)] hover:-translate-y-0.5"
                 title={activeTab === 'skills' ? "单个提交技能" : "提交提示词"}
               >
                 <Plus size={16} />
@@ -253,6 +263,33 @@ export default function Home() {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Tag Filter Bar for Prompts - Relocated to main area */}
+        {activeTab === 'prompts' && availableTags.length > 0 && (
+          <div className="flex items-center gap-2 mb-8 overflow-x-auto pb-2 custom-scrollbar no-scrollbar">
+            <button
+              onClick={() => setSelectedTag(null)}
+              className={`flex-shrink-0 px-6 py-2 rounded-full text-[13px] font-bold transition-all duration-300 ${selectedTag === null
+                ? 'bg-accent-200 text-white shadow-lg shadow-accent-200/20'
+                : 'bg-bg-200 dark:bg-bg-300/10 text-text-200 hover:bg-bg-300/50 hover:text-accent-200'
+                }`}
+            >
+              全部
+            </button>
+            {availableTags.map(tag => (
+              <button
+                key={tag}
+                onClick={() => setSelectedTag(tag)}
+                className={`flex-shrink-0 px-6 py-2 rounded-full text-[13px] font-bold transition-all duration-300 ${selectedTag === tag
+                  ? 'bg-accent-200 text-white shadow-lg shadow-accent-200/20'
+                  : 'bg-bg-200 dark:bg-bg-300/10 text-text-200 hover:bg-bg-300/50 hover:text-accent-200'
+                  }`}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        )}
+
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate-pulse">
             {[1, 2, 3, 4, 5, 6].map(i => (
@@ -294,87 +331,104 @@ export default function Home() {
               按您的搜索和筛选条件，未能找到匹配的{activeTab === 'skills' ? '技能仓库' : '提示词'}。尝试调整搜索词或提交新内容。
             </p>
           </div>
-        )}
-      </main>
+        )
+        }
+      </main >
 
       {/* Modals */}
-      {selectedSkill && (
-        <SkillDetailModal
-          skill={selectedSkill}
-          onClose={() => setSelectedSkill(null)}
-        />
-      )}
+      {
+        selectedSkill && (
+          <SkillDetailModal
+            skill={selectedSkill}
+            onClose={() => setSelectedSkill(null)}
+          />
+        )
+      }
 
-      {isSubmitModalOpen && (
-        <SubmitSkillModal
-          onClose={() => setIsSubmitModalOpen(false)}
-          onSubmitSuccess={handleSubmitSuccess}
-        />
-      )}
+      {
+        isSubmitModalOpen && (
+          <SubmitSkillModal
+            onClose={() => setIsSubmitModalOpen(false)}
+            onSubmitSuccess={handleSubmitSuccess}
+          />
+        )
+      }
 
-      {isBatchSubmitModalOpen && (
-        <SubmitBatchSkillModal
-          onClose={() => setIsBatchSubmitModalOpen(false)}
-          onSubmitSuccess={handleBatchSubmitSuccess}
-        />
-      )}
-
-      {isPromptSubmitModalOpen && (
-        <SubmitPromptModal
-          onClose={() => setIsPromptSubmitModalOpen(false)}
-          onSubmitSuccess={handlePromptSubmitSuccess}
-        />
-      )}
+      {
+        isBatchSubmitModalOpen && (
+          <SubmitBatchSkillModal
+            onClose={() => setIsBatchSubmitModalOpen(false)}
+            onSubmitSuccess={handleBatchSubmitSuccess}
+          />
+        )
+      }
+      {
+        isPromptSubmitModalOpen && (
+          <SubmitPromptModal
+            onClose={() => setIsPromptSubmitModalOpen(false)}
+            onSubmitSuccess={handlePromptSubmitSuccess}
+          />
+        )
+      }
 
       {/* Floating Batch Action Bar */}
-      {isSelectionMode && (
-        <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 animate-in slide-in-from-bottom-5 duration-500 w-full max-w-lg px-4">
-          <div className="bg-bg-100/90 dark:bg-bg-100/20 text-text-100 px-7 py-5 rounded-[2rem] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)] flex items-center justify-between gap-6 backdrop-blur-xl border border-bg-300/30 dark:border-white/10">
-            <div className="flex items-center gap-5">
-              <button
-                onClick={handleSelectAll}
-                className="flex items-center gap-2 group transition-opacity hover:opacity-80"
-              >
-                <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all duration-300 ${selectedIds.size === (activeTab === 'skills' ? filteredSkills : filteredPrompts).length && (activeTab === 'skills' ? filteredSkills : filteredPrompts).length > 0
-                  ? 'bg-accent-orange border-transparent'
-                  : 'border-text-200/30 bg-bg-200/50'
-                  }`}>
-                  {selectedIds.size === (activeTab === 'skills' ? filteredSkills : filteredPrompts).length && (activeTab === 'skills' ? filteredSkills : filteredPrompts).length > 0 && (
-                    <Check size={14} className="text-white" strokeWidth={3} />
-                  )}
+      {
+        isSelectionMode && (
+          <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 animate-in slide-in-from-bottom-5 duration-500 w-full max-w-lg px-4">
+            <div className="bg-bg-100/90 dark:bg-bg-100/20 text-text-100 px-7 py-5 rounded-[2rem] shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)] flex items-center justify-between gap-6 backdrop-blur-xl border border-bg-300/30 dark:border-white/10">
+              <div className="flex items-center gap-5">
+                <button
+                  onClick={handleSelectAll}
+                  className="flex items-center gap-2 group transition-opacity hover:opacity-80"
+                >
+                  <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all duration-300 ${selectedIds.size === (activeTab === 'skills' ? filteredSkills : filteredPrompts).length && (activeTab === 'skills' ? filteredSkills : filteredPrompts).length > 0
+                    ? 'bg-accent-200 border-transparent'
+                    : 'border-text-200/30 bg-bg-200/50'
+                    }`}>
+                    {selectedIds.size === (activeTab === 'skills' ? filteredSkills : filteredPrompts).length && (activeTab === 'skills' ? filteredSkills : filteredPrompts).length > 0 && (
+                      <Check size={14} className="text-white" strokeWidth={3} />
+                    )}
+                  </div>
+                  <span className="text-[14px] font-bold text-text-100 whitespace-nowrap">全选</span>
+                </button>
+                <div className="w-px h-5 bg-text-200/20" />
+                <div className="flex items-center gap-2.5">
+                  <span className="text-[14px] font-bold bg-accent-200/10 text-accent-200 px-2.5 py-1 rounded-lg">
+                    {selectedIds.size}
+                  </span>
+                  <span className="text-[14px] font-bold text-text-100 whitespace-nowrap">项已选择</span>
                 </div>
-                <span className="text-[14px] font-bold text-text-100 whitespace-nowrap">全选</span>
-              </button>
-              <div className="w-px h-5 bg-text-200/20" />
-              <div className="flex items-center gap-2.5">
-                <span className="text-[14px] font-bold bg-accent-orange/10 text-accent-orange px-2.5 py-1 rounded-lg">
-                  {selectedIds.size}
-                </span>
-                <span className="text-[14px] font-bold text-text-100 whitespace-nowrap">项已选择</span>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={exitSelectionMode}
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl hover:bg-bg-300/30 text-[14px] font-bold text-text-200 transition-colors whitespace-nowrap shrink-0"
+                  disabled={isBatchDeleting}
+                >
+                  <CloseIcon size={16} />
+                  取消
+                </button>
+                <button
+                  onClick={handleBatchDelete}
+                  disabled={selectedIds.size === 0 || isBatchDeleting}
+                  className="flex items-center gap-2 px-5 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-2xl text-[14px] font-bold transition-all duration-300 shadow-lg hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-6px_rgba(239,68,68,0.5)] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none whitespace-nowrap shrink-0"
+                >
+                  {isBatchDeleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
+                </button>
               </div>
             </div>
-
-            <div className="flex items-center gap-3">
-              <button
-                onClick={exitSelectionMode}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl hover:bg-bg-300/30 text-[14px] font-bold text-text-200 transition-colors whitespace-nowrap shrink-0"
-                disabled={isBatchDeleting}
-              >
-                <CloseIcon size={16} />
-                取消
-              </button>
-              <button
-                onClick={handleBatchDelete}
-                disabled={selectedIds.size === 0 || isBatchDeleting}
-                className="flex items-center gap-2 px-5 py-2.5 bg-red-500 hover:bg-red-600 text-white rounded-2xl text-[14px] font-bold transition-all duration-300 shadow-lg hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-6px_rgba(239,68,68,0.5)] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none whitespace-nowrap shrink-0"
-              >
-                {isBatchDeleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
-                删除选中
-              </button>
-            </div>
           </div>
-        </div>
-      )}
-    </div>
+        )
+      }
+    </div >
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-bg-100"><Loader2 className="w-8 h-8 animate-spin text-accent-200" /></div>}>
+      <HomeContent />
+    </Suspense>
   );
 }

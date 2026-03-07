@@ -95,7 +95,7 @@ export default function SkillDetailPage() {
     if (isLoadingSkill) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-bg-100 dark:bg-zinc-950">
-                <Loader2 className="w-8 h-8 animate-spin text-accent-orange" />
+                <Loader2 className="w-8 h-8 animate-spin text-accent-200" />
             </div>
         );
     }
@@ -107,7 +107,7 @@ export default function SkillDetailPage() {
         : LucideIcons.Package;
 
     return (
-        <div className="min-h-screen bg-bg-100 dark:bg-zinc-950 font-sans transition-colors duration-500 selection:bg-accent-orange/20 selection:text-accent-orange">
+        <div className="min-h-screen bg-bg-100 dark:bg-zinc-950 font-sans transition-colors duration-500 selection:bg-accent-200/20 selection:text-accent-200">
             {/* Header / Nav */}
             <header className="sticky top-0 z-40 bg-bg-100/70 dark:bg-zinc-950/70 backdrop-blur-xl border-b border-bg-300/30">
                 <div className="max-w-5xl mx-auto px-6 sm:px-8">
@@ -145,7 +145,7 @@ export default function SkillDetailPage() {
                             </button>
                             <button
                                 onClick={() => setIsInstallModalOpen(true)}
-                                className="flex items-center gap-2 bg-accent-orange text-white px-6 py-2.5 rounded-2xl text-sm font-bold shadow-lg shadow-accent-orange/20 hover:bg-accent-orange/90 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 active:scale-95"
+                                className="flex items-center gap-2 bg-accent-200 text-white px-6 py-2.5 rounded-2xl text-sm font-bold shadow-lg shadow-accent-200/20 hover:bg-accent-200/90 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 active:scale-95"
                             >
                                 <Terminal size={17} />
                                 安装技能
@@ -159,9 +159,9 @@ export default function SkillDetailPage() {
             <main className="max-w-5xl mx-auto px-6 sm:px-8 py-12 space-y-12">
                 {/* Hero section */}
                 <div className="relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-accent-orange/20 to-primary-100/20 rounded-[3rem] blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                    <div className="absolute -inset-1 bg-gradient-to-r from-accent-200/20 to-primary-100/20 rounded-[3rem] blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
                     <div className="relative flex flex-col md:flex-row items-center md:items-start gap-6 bg-bg-100/60 dark:bg-zinc-900/60 backdrop-blur-2xl border border-bg-300/30 p-8 md:p-10 rounded-[2rem] shadow-xl shadow-bg-300/10">
-                        <div className="p-5 md:p-6 bg-accent-orange/10 dark:bg-accent-orange/20 rounded-2xl text-accent-orange shadow-inner shrink-0 group-hover:scale-105 transition-transform duration-500 ease-out">
+                        <div className="p-5 md:p-6 bg-accent-200/10 dark:bg-accent-200/20 rounded-2xl text-accent-200 shadow-inner shrink-0 group-hover:scale-105 transition-transform duration-500 ease-out">
                             <IconComponent size={48} strokeWidth={1.5} />
                         </div>
                         <div className="flex-1 text-center md:text-left pt-1">
@@ -192,8 +192,8 @@ export default function SkillDetailPage() {
                     {isLoadingReadme ? (
                         <div className="absolute inset-0 flex flex-col items-center justify-center space-y-6">
                             <div className="relative">
-                                <div className="w-12 h-12 border-4 border-bg-300/20 border-t-accent-orange rounded-full animate-spin"></div>
-                                <div className="absolute inset-0 w-12 h-12 border-4 border-accent-orange/20 rounded-full"></div>
+                                <div className="w-12 h-12 border-4 border-bg-300/20 border-t-accent-200 rounded-full animate-spin"></div>
+                                <div className="absolute inset-0 w-12 h-12 border-4 border-accent-200/20 rounded-full"></div>
                             </div>
                             <div className="text-center">
                                 <p className="text-text-100 font-bold tracking-tight">拉取技术文档中</p>
@@ -204,9 +204,9 @@ export default function SkillDetailPage() {
                         <article className="prose prose-zinc dark:prose-invert max-w-none 
                             prose-headings:text-text-100 prose-headings:font-black prose-headings:tracking-tighter
                             prose-p:text-text-200 prose-p:leading-relaxed prose-p:tracking-tight
-                            prose-a:text-accent-orange prose-a:font-bold prose-a:no-underline hover:prose-a:underline
+                            prose-a:text-accent-200 prose-a:font-bold prose-a:no-underline hover:prose-a:underline
                             prose-strong:text-text-100 prose-strong:font-black
-                            prose-code:text-accent-orange prose-code:bg-accent-orange/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
+                            prose-code:text-accent-200 prose-code:bg-accent-200/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
                             prose-pre:bg-bg-200/50 dark:prose-pre:bg-zinc-800/50 prose-pre:border prose-pre:border-bg-300/30 prose-pre:rounded-2xl
                             prose-img:rounded-[2rem] prose-img:shadow-2xl
                             prose-li:text-text-200

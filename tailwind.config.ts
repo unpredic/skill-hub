@@ -19,7 +19,6 @@ const config: Config = {
         accent: {
           100: "rgb(var(--accent-100) / <alpha-value>)",
           200: "rgb(var(--accent-200) / <alpha-value>)",
-          orange: "rgb(var(--accent-orange) / <alpha-value>)",
         },
         text: {
           100: "rgb(var(--text-100) / <alpha-value>)",

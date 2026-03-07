@@ -27,11 +27,11 @@ export async function GET(
     { params }: { params: { id: string } }
 ) {
     const { id } = params;
-    
+
     // 检查是否需要增加浏览量（通过查询参数控制）
     const url = new URL(request.url);
     const incrementView = url.searchParams.get('incrementView') !== 'false';
-    
+
     const stored = getStoredPrompts();
     const promptIndex = stored.findIndex(p => p.id === id);
 
@@ -58,7 +58,7 @@ export async function PUT(
     try {
         const { id } = params;
         const body = await request.json();
-        const { title, description, content, iconName } = body;
+        const { title, description, content, iconName, tag } = body;
 
         const stored = getStoredPrompts();
         const promptIndex = stored.findIndex(p => p.id === id);
@@ -74,6 +74,7 @@ export async function PUT(
             description: description !== undefined ? description : stored[promptIndex].description,
             content: content || stored[promptIndex].content,
             iconName: iconName || stored[promptIndex].iconName,
+            tag: tag !== undefined ? tag : stored[promptIndex].tag,
             updatedAt: new Date().toISOString().split('T')[0]
         };
 

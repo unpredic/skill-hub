@@ -150,7 +150,7 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
                 {/* Header */}
                 <div className="flex items-center justify-between p-8 border-b border-bg-300/30 dark:border-white/10">
                     <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-[1.25rem] bg-accent-orange/10 dark:bg-accent-orange/20 flex items-center justify-center text-accent-orange overflow-hidden">
+                        <div className="w-14 h-14 rounded-[1.25rem] bg-accent-200/10 dark:bg-accent-200/20 flex items-center justify-center text-accent-200 overflow-hidden">
                             <Terminal size={28} strokeWidth={1.5} />
                         </div>
                         <div>
@@ -158,13 +158,13 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
                                 智能安装指南
                             </h2>
                             <p className="text-[14px] text-text-200 font-medium">
-                                获取 <span className="text-accent-orange">{skill.title}</span> 的部署指令
+                                获取 <span className="text-accent-200">{skill.title}</span> 的部署指令
                             </p>
                         </div>
                     </div>
                     <button
                         onClick={onClose}
-                        className="p-3 text-text-200 hover:text-accent-orange bg-bg-200 hover:bg-bg-300 dark:bg-bg-200/10 dark:hover:bg-bg-300/20 rounded-2xl transition-all duration-300"
+                        className="p-3 text-text-200 hover:text-accent-200 bg-bg-200 hover:bg-bg-300 dark:bg-bg-200/10 dark:hover:bg-bg-300/20 rounded-2xl transition-all duration-300"
                     >
                         <X size={20} />
                     </button>
@@ -223,7 +223,7 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
                         </div>
 
                         <div className="relative group">
-                            <div className="absolute -inset-0.5 bg-gradient-to-r from-accent-orange/30 to-accent-orange/10 dark:from-accent-orange/20 dark:to-bg-300/20 rounded-[2rem] opacity-0 group-hover:opacity-100 transition duration-700 blur-xl"></div>
+                            <div className="absolute -inset-0.5 bg-gradient-to-r from-accent-200/30 to-accent-200/10 dark:from-accent-200/20 dark:to-bg-300/20 rounded-[2rem] opacity-0 group-hover:opacity-100 transition duration-700 blur-xl"></div>
                             <div className="relative p-6 bg-bg-200/80 dark:bg-bg-300/20 backdrop-blur-md rounded-[1.75rem] overflow-hidden min-h-[110px] flex items-center shadow-inner">
                                 <pre className="w-full text-[14px] text-text-100 font-mono leading-relaxed whitespace-pre-wrap pr-14">
                                     <code>{command}</code>
@@ -232,7 +232,7 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
                                     onClick={handleCopy}
                                     className={`absolute right-5 p-3.5 rounded-2xl transition-all duration-300 shadow-sm ${copied
                                         ? 'bg-green-500/10 text-green-500'
-                                        : 'bg-white dark:bg-bg-300/50 hover:bg-accent-orange hover:text-white text-text-200 dark:text-text-100 hover:shadow-[0_8px_16px_-6px_rgba(255,140,66,0.5)]'
+                                        : 'bg-white dark:bg-bg-300/50 hover:bg-accent-200 hover:text-white text-text-200 dark:text-text-100 hover:shadow-[0_8px_16px_-6px_rgba(255,140,66,0.5)]'
                                         }`}
                                     title="Copy to clipboard"
                                 >
@@ -242,7 +242,7 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
                         </div>
 
                         <div className="flex items-center gap-2 px-2 text-[13px] text-text-200 font-medium">
-                            <Check size={14} className="text-accent-orange" />
+                            <Check size={14} className="text-accent-200" />
                             <span>自动创建相关目录并进行克隆，环境配置即刻就绪。</span>
                         </div>
                     </div>

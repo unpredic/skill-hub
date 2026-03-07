@@ -30,7 +30,7 @@ export async function GET() {
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { title, description, content } = body;
+        const { title, description, content, tag } = body;
 
         if (!title || !content) {
             return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
@@ -41,6 +41,7 @@ export async function POST(request: Request) {
             title,
             description: description || '',
             content,
+            tag,
             uploader: 'InnerNetUser', // In a real app, this comes from auth session
             iconName: 'Sparkles',
             views: 0, // 初始化浏览量

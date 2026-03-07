@@ -24,6 +24,24 @@ export default function PromptDetailPage() {
     const [editTitle, setEditTitle] = useState('');
     const [editDescription, setEditDescription] = useState('');
     const [editContent, setEditContent] = useState('');
+    const [editTag, setEditTag] = useState('');
+    const [isTagDropdownOpen, setIsTagDropdownOpen] = useState(false);
+    const [availableTags, setAvailableTags] = useState<string[]>(['Rules', 'Workflows']);
+
+    useEffect(() => {
+        const fetchTags = async () => {
+            try {
+                const res = await fetch('/api/tags');
+                if (res.ok) {
+                    const data = await res.json();
+                    setAvailableTags(data);
+                }
+            } catch (err) {
+                console.error('Failed to fetch tags for dropdown', err);
+            }
+        };
+        fetchTags();
+    }, []);
 
     useEffect(() => {
         if (!params.id) return;
@@ -43,7 +61,8 @@ export default function PromptDetailPage() {
                 setEditTitle(data.title);
                 setEditDescription(data.description);
                 setEditContent(data.content);
-                
+                setEditTag(data.tag || '');
+
                 // 标记已经增加过浏览量
                 if (incrementView) {
                     hasIncrementedView.current = true;
@@ -108,6 +127,7 @@ export default function PromptDetailPage() {
                     title: editTitle,
                     description: editDescription,
                     content: editContent,
+                    tag: editTag,
                     iconName: prompt.iconName
                 }),
             });
@@ -130,6 +150,7 @@ export default function PromptDetailPage() {
             setEditTitle(prompt.title);
             setEditDescription(prompt.description);
             setEditContent(prompt.content);
+            setEditTag(prompt.tag || '');
         }
         setIsEditing(false);
     };
@@ -137,7 +158,7 @@ export default function PromptDetailPage() {
     if (isLoading) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-bg-100 dark:bg-zinc-950">
-                <Loader2 className="w-8 h-8 animate-spin text-accent-orange" />
+                <Loader2 className="w-8 h-8 animate-spin text-accent-200" />
             </div>
         );
     }
@@ -149,7 +170,7 @@ export default function PromptDetailPage() {
         : LucideIcons.MessageSquare;
 
     return (
-        <div className="min-h-screen bg-bg-100 dark:bg-zinc-950 font-sans transition-colors duration-500 selection:bg-accent-orange/20 selection:text-accent-orange">
+        <div className="min-h-screen bg-bg-100 dark:bg-zinc-950 font-sans transition-colors duration-500 selection:bg-accent-200/20 selection:text-accent-200">
             {/* Header / Nav */}
             <header className="sticky top-0 z-40 bg-bg-100/70 dark:bg-zinc-950/70 backdrop-blur-xl border-b border-bg-300/30">
                 <div className="max-w-5xl mx-auto px-6 sm:px-8">
@@ -187,7 +208,7 @@ export default function PromptDetailPage() {
                                         onClick={handleCopy}
                                         className={`flex items-center gap-2 px-6 py-2.5 rounded-2xl text-sm font-bold shadow-lg transition-all duration-300 active:scale-95 ${copied
                                             ? 'bg-emerald-500 text-white shadow-emerald-500/20'
-                                            : 'bg-accent-orange text-white shadow-accent-orange/20 hover:bg-accent-orange/90 hover:-translate-y-0.5 hover:shadow-xl'
+                                            : 'bg-accent-200 text-white shadow-accent-200/20 hover:bg-accent-200/90 hover:-translate-y-0.5 hover:shadow-xl'
                                             }`}
                                     >
                                         {copied ? <Check size={17} /> : <Copy size={17} />}
@@ -206,7 +227,7 @@ export default function PromptDetailPage() {
                                     <button
                                         onClick={handleSave}
                                         disabled={isSaving}
-                                        className="flex items-center gap-2 bg-accent-orange text-white px-6 py-2.5 rounded-2xl text-sm font-bold shadow-lg shadow-accent-orange/20 hover:bg-accent-orange/90 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 active:scale-95 disabled:opacity-50"
+                                        className="flex items-center gap-2 bg-accent-200 text-white px-6 py-2.5 rounded-2xl text-sm font-bold shadow-lg shadow-accent-200/20 hover:bg-accent-200/90 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 active:scale-95 disabled:opacity-50"
                                     >
                                         {isSaving ? <Loader2 size={17} className="animate-spin" /> : <Check size={17} />}
                                         {isSaving ? '保存中...' : '保存修改'}
@@ -222,32 +243,69 @@ export default function PromptDetailPage() {
             <main className="max-w-5xl mx-auto px-6 sm:px-8 py-8 space-y-8">
                 {/* Hero section */}
                 <div className="relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-accent-orange/20 to-primary-100/20 rounded-[3rem] blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                    <div className="absolute -inset-1 bg-gradient-to-r from-accent-200/20 to-primary-100/20 rounded-[3rem] blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
                     <div className="relative flex flex-col md:flex-row items-center gap-5 bg-bg-100/60 dark:bg-zinc-900/60 backdrop-blur-2xl border border-bg-300/30 p-6 md:py-6 md:px-8 rounded-[2.5rem] shadow-xl shadow-bg-300/10">
-                        <div className="p-4 bg-accent-orange/10 dark:bg-accent-orange/20 rounded-2xl text-accent-orange shadow-inner shrink-0 group-hover:scale-105 transition-transform duration-500 ease-out">
+                        <div className="p-4 bg-accent-200/10 dark:bg-accent-200/20 rounded-2xl text-accent-200 shadow-inner shrink-0 group-hover:scale-105 transition-transform duration-500 ease-out">
                             <IconComponent size={36} strokeWidth={1.5} />
                         </div>
                         <div className="flex-1 text-center md:text-left w-full">
                             {isEditing ? (
                                 <div className="space-y-3">
+                                    <div className="relative w-full sm:w-64 mb-2">
+                                        <input
+                                            type="text"
+                                            value={editTag}
+                                            onChange={(e) => setEditTag(e.target.value)}
+                                            onFocus={() => setIsTagDropdownOpen(true)}
+                                            onBlur={() => setTimeout(() => setIsTagDropdownOpen(false), 200)}
+                                            className="w-full bg-bg-200/50 dark:bg-bg-300/20 text-[14px] text-text-200 font-medium tracking-tight border-none focus:ring-2 focus:ring-accent-200/30 rounded-xl px-4 py-2"
+                                            placeholder="选择或输入标签（如：Rules、Workflows）"
+                                        />
+                                        {isTagDropdownOpen && (
+                                            <div className="absolute z-50 w-full mt-2 bg-bg-100/95 dark:bg-bg-200/95 backdrop-blur-xl border border-bg-300/30 rounded-xl shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200 max-h-60 overflow-y-auto custom-scrollbar">
+                                                {availableTags.map((avTag) => (
+                                                    <button
+                                                        key={avTag}
+                                                        type="button"
+                                                        onMouseDown={(e) => {
+                                                            // use onMouseDown to prevent onBlur firing first
+                                                            e.preventDefault();
+                                                            setEditTag(avTag);
+                                                            setIsTagDropdownOpen(false);
+                                                        }}
+                                                        className="w-full text-left px-4 py-2 text-[14px] font-medium text-text-100 hover:bg-accent-200/10 hover:text-accent-200 transition-colors cursor-pointer"
+                                                    >
+                                                        {avTag}
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
                                     <input
                                         type="text"
                                         value={editTitle}
                                         onChange={(e) => setEditTitle(e.target.value)}
-                                        className="w-full bg-bg-200/50 dark:bg-bg-300/20 text-2xl md:text-3xl font-black text-text-100 tracking-tighter leading-tight border-none focus:ring-2 focus:ring-accent-orange/30 rounded-xl px-4 py-2"
+                                        className="w-full bg-bg-200/50 dark:bg-bg-300/20 text-2xl md:text-3xl font-black text-text-100 tracking-tighter leading-tight border-none focus:ring-2 focus:ring-accent-200/30 rounded-xl px-4 py-2"
                                         placeholder="输入标题..."
                                     />
                                     <textarea
                                         value={editDescription}
                                         onChange={(e) => setEditDescription(e.target.value)}
-                                        className="w-full bg-bg-200/50 dark:bg-bg-300/20 text-[15px] md:text-base text-text-200 leading-relaxed font-medium tracking-tight border-none focus:ring-2 focus:ring-accent-orange/30 rounded-xl px-4 py-2 resize-none"
+                                        className="w-full bg-bg-200/50 dark:bg-bg-300/20 text-[15px] md:text-base text-text-200 leading-relaxed font-medium tracking-tight border-none focus:ring-2 focus:ring-accent-200/30 rounded-xl px-4 py-2 resize-none"
                                         rows={2}
                                         placeholder="输入描述..."
                                     />
                                 </div>
                             ) : (
                                 <>
-                                    <h1 className="text-2xl md:text-3xl font-black text-text-100 mb-1.5 tracking-tighter leading-tight">
+                                    {prompt.tag && (
+                                        <div className="flex items-center justify-center md:justify-start gap-2 mb-2">
+                                            <div className="flex items-center gap-1.5 px-3 py-1 bg-bg-200/50 dark:bg-bg-300/30 text-text-200 text-xs font-bold rounded-lg border border-bg-300/50 shadow-sm">
+                                                {prompt.tag}
+                                            </div>
+                                        </div>
+                                    )}
+                                    <h1 className="text-2xl md:text-3xl font-black text-text-100 mb-1.5 tracking-tighter leading-tight flex items-center gap-3">
                                         {prompt.title}
                                     </h1>
                                     <p className="text-[15px] md:text-base text-text-200 leading-relaxed max-w-2xl font-medium tracking-tight break-words">
@@ -267,7 +325,7 @@ export default function PromptDetailPage() {
 
                     <div className="relative">
                         <div className="flex items-center gap-3 mb-8">
-                            <div className="w-10 h-10 bg-accent-orange/10 rounded-xl flex items-center justify-center text-accent-orange">
+                            <div className="w-10 h-10 bg-accent-200/10 rounded-xl flex items-center justify-center text-accent-200">
                                 <MessageSquare size={20} />
                             </div>
                             <h2 className="text-xl font-black text-text-100 tracking-tighter">Prompt 内容</h2>
@@ -277,16 +335,16 @@ export default function PromptDetailPage() {
                             <textarea
                                 value={editContent}
                                 onChange={(e) => setEditContent(e.target.value)}
-                                className="w-full bg-bg-200/50 dark:bg-bg-300/20 text-text-200 leading-relaxed tracking-tight border-none focus:ring-2 focus:ring-accent-orange/30 rounded-2xl p-6 min-h-[400px] font-mono text-[14px]"
+                                className="w-full bg-bg-200/50 dark:bg-bg-300/20 text-text-200 leading-relaxed tracking-tight border-none focus:ring-2 focus:ring-accent-200/30 rounded-2xl p-6 min-h-[400px] font-mono text-[14px]"
                                 placeholder="输入提示词内容..."
                             />
                         ) : (
                             <article className="prose prose-zinc dark:prose-invert max-w-none 
                                 prose-headings:text-text-100 prose-headings:font-black prose-headings:tracking-tighter
                                 prose-p:text-text-200 prose-p:leading-relaxed prose-p:tracking-tight
-                                prose-a:text-accent-orange prose-a:font-bold prose-a:no-underline hover:prose-a:underline
+                                prose-a:text-accent-200 prose-a:font-bold prose-a:no-underline hover:prose-a:underline
                                 prose-strong:text-text-100 prose-strong:font-black
-                                prose-code:text-accent-orange prose-code:bg-accent-orange/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
+                                prose-code:text-accent-200 prose-code:bg-accent-200/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
                                 prose-pre:bg-bg-200/50 dark:prose-pre:bg-zinc-800/50 prose-pre:border prose-pre:border-bg-300/30 prose-pre:rounded-2xl
                                 prose-li:text-text-200
                             ">

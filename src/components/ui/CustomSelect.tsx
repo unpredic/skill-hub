@@ -52,15 +52,15 @@ export default function CustomSelect({ options, value, onChange, label, classNam
                     border-transparent
                     rounded-[1.25rem] text-[15px] font-bold text-text-100
                     hover:bg-bg-300/50 dark:hover:bg-bg-300/40
-                    focus:outline-none focus:ring-2 focus:ring-accent-orange/50
+                    focus:outline-none focus:ring-2 focus:ring-accent-200/50
                     transition-all duration-300 shadow-inner
-                    ${isOpen ? 'ring-2 ring-accent-orange/50 shadow-none' : ''}
+                    ${isOpen ? 'ring-2 ring-accent-200/50 shadow-none' : ''}
                 `}
             >
                 <span className="truncate pr-2">{selectedOption?.label}</span>
                 <ChevronDown
                     size={18}
-                    className={`text-text-200 transition-transform duration-300 ${isOpen ? 'rotate-180 text-accent-orange' : ''}`}
+                    className={`text-text-200 transition-transform duration-300 ${isOpen ? 'rotate-180 text-accent-200' : ''}`}
                 />
             </button>
 
@@ -77,12 +77,12 @@ export default function CustomSelect({ options, value, onChange, label, classNam
                                 className={`
                                     w-full px-4 py-3 my-0.5 text-[14px] text-left flex items-center justify-between rounded-xl
                                     hover:bg-bg-200/80 dark:hover:bg-bg-300/30 transition-all duration-200
-                                    ${value === option.value ? 'text-accent-orange font-bold bg-accent-orange/10 dark:bg-accent-orange/20 shadow-sm' : 'text-text-200 font-medium'}
+                                    ${value === option.value ? 'text-accent-200 font-bold bg-accent-200/10 dark:bg-accent-200/20 shadow-sm' : 'text-text-200 font-medium'}
                                 `}
                             >
                                 <span className="whitespace-nowrap pr-5">{option.label}</span>
                                 {value === option.value && (
-                                    <Check size={16} className="text-accent-orange shrink-0" strokeWidth={3} />
+                                    <Check size={16} className="text-accent-200 shrink-0" strokeWidth={3} />
                                 )}
                             </button>
                         ))}
