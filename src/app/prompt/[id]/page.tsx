@@ -18,6 +18,7 @@ export default function PromptDetailPage() {
     const [isSaving, setIsSaving] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
     const [copied, setCopied] = useState(false);
+    const hasIncrementedView = React.useRef(false); // 用于防止重复增加浏览量
 
     // Edit states
     const [editTitle, setEditTitle] = useState('');
@@ -30,7 +31,9 @@ export default function PromptDetailPage() {
         const fetchPromptData = async () => {
             setIsLoading(true);
             try {
-                const res = await fetch(`/api/prompts/${params.id}`);
+                // 只在第一次加载时增加浏览量
+                const incrementView = !hasIncrementedView.current;
+                const res = await fetch(`/api/prompts/${params.id}?incrementView=${incrementView}`);
                 if (!res.ok) {
                     if (res.status === 404) notFound();
                     throw new Error('Failed to fetch prompt');
@@ -40,6 +43,11 @@ export default function PromptDetailPage() {
                 setEditTitle(data.title);
                 setEditDescription(data.description);
                 setEditContent(data.content);
+                
+                // 标记已经增加过浏览量
+                if (incrementView) {
+                    hasIncrementedView.current = true;
+                }
             } catch (err) {
                 console.error(err);
             } finally {

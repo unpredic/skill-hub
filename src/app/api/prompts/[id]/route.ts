@@ -27,14 +27,28 @@ export async function GET(
     { params }: { params: { id: string } }
 ) {
     const { id } = params;
+    
+    // 检查是否需要增加浏览量（通过查询参数控制）
+    const url = new URL(request.url);
+    const incrementView = url.searchParams.get('incrementView') !== 'false';
+    
     const stored = getStoredPrompts();
-    const prompt = stored.find(p => p.id === id);
+    const promptIndex = stored.findIndex(p => p.id === id);
 
-    if (!prompt) {
+    if (promptIndex === -1) {
         return NextResponse.json({ error: 'Prompt not found' }, { status: 404 });
     }
 
-    return NextResponse.json(prompt);
+    // 只在需要时增加浏览量
+    if (incrementView) {
+        if (!stored[promptIndex].views) {
+            stored[promptIndex].views = 0;
+        }
+        stored[promptIndex].views += 1;
+        savePrompts(stored);
+    }
+
+    return NextResponse.json(stored[promptIndex]);
 }
 
 export async function PUT(

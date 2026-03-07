@@ -19,6 +19,7 @@ export default function SkillDetailPage() {
     const [isLoadingReadme, setIsLoadingReadme] = useState(true);
     const [isInstallModalOpen, setIsInstallModalOpen] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
+    const hasIncrementedView = React.useRef(false); // 用于防止重复增加浏览量
 
     useEffect(() => {
         if (!params.id) return;
@@ -26,13 +27,20 @@ export default function SkillDetailPage() {
         const fetchSkillData = async () => {
             setIsLoadingSkill(true);
             try {
-                const res = await fetch(`/api/skills/${params.id}`);
+                // 只在第一次加载时增加浏览量
+                const incrementView = !hasIncrementedView.current;
+                const res = await fetch(`/api/skills/${params.id}?incrementView=${incrementView}`);
                 if (!res.ok) {
                     if (res.status === 404) notFound();
                     throw new Error('Failed to fetch skill');
                 }
                 const data = await res.json();
                 setSkill(data);
+                
+                // 标记已经增加过浏览量
+                if (incrementView) {
+                    hasIncrementedView.current = true;
+                }
 
                 // 初步得到数据后，再去触发稍微耗时的克隆拉取 Markdown
                 fetchReadmeData(params.id as string);

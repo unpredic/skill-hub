@@ -39,14 +39,33 @@ export default function SkillCard({
         ? ((LucideIcons as unknown) as Record<string, React.ElementType>)[finalIconName]
         : ((LucideIcons as unknown) as Record<string, React.ElementType>)[fallbackName] || LucideIcons.Package;
 
+    // 格式化浏览量数字
+    const formatViews = (views: number): string => {
+        if (views >= 1000000) {
+            return (views / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+        }
+        if (views >= 1000) {
+            return (views / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+        }
+        return views.toString();
+    };
+
     return (
         <div
-            className={`flex flex-col h-full bg-bg-100/70 dark:bg-bg-100/10 backdrop-blur-xl rounded-[2rem] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-500 group overflow-hidden ${isSelectionMode ? 'cursor-pointer' : ''
+            className={`flex flex-col h-full bg-bg-100/70 dark:bg-bg-100/10 backdrop-blur-xl rounded-[2rem] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-500 group overflow-hidden relative ${isSelectionMode ? 'cursor-pointer' : ''
                 } ${isSelected
                     ? 'ring-2 ring-accent-orange shadow-[0_8px_30px_-4px_rgba(255,140,66,0.3)]'
                     : 'hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.1)] hover:-translate-y-1.5 dark:hover:shadow-[0_20px_40px_-12px_rgba(255,255,255,0.05)]'
                 }`}
         >
+            {/* 浏览量显示 - 右上角 */}
+            {skill.views !== undefined && (
+                <div className="absolute top-5 right-5 z-10 flex items-center gap-1.5 bg-accent-orange/10 dark:bg-accent-orange/20 backdrop-blur-sm px-2.5 py-1 rounded-xl border border-accent-orange/20 shadow-sm">
+                    <LucideIcons.Eye size={13} className="text-accent-orange" strokeWidth={2} />
+                    <span className="text-[12px] font-bold text-accent-orange">{formatViews(skill.views)}</span>
+                </div>
+            )}
+
             <Link
                 href={isSelectionMode ? '#' : `/skill/${skill.id}?tab=skills`}
                 onClick={(e) => {

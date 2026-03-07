@@ -146,16 +146,21 @@ export default function Home() {
     setPrompts(prev => [newPrompt, ...prev]);
   };
 
-  const filteredSkills = skills.filter(skill => {
-    return skill.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      skill.description.toLowerCase().includes(searchQuery.toLowerCase());
-  });
+  // 过滤并按浏览量排序
+  const filteredSkills = skills
+    .filter(skill => {
+      return skill.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        skill.description.toLowerCase().includes(searchQuery.toLowerCase());
+    })
+    .sort((a, b) => (b.views || 0) - (a.views || 0)); // 默认按浏览量从高到低排序
 
-  const filteredPrompts = prompts.filter(prompt => {
-    return prompt.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      prompt.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      prompt.content.toLowerCase().includes(searchQuery.toLowerCase());
-  });
+  const filteredPrompts = prompts
+    .filter(prompt => {
+      return prompt.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        prompt.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        prompt.content.toLowerCase().includes(searchQuery.toLowerCase());
+    })
+    .sort((a, b) => (b.views || 0) - (a.views || 0)); // 默认按浏览量从高到低排序
 
   return (
     <div className="min-h-screen bg-bg-100 font-sans transition-colors duration-500">

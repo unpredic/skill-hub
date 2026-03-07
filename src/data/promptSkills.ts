@@ -5,6 +5,7 @@ export interface PromptSkill {
     content: string;
     uploader: string;
     iconName?: string;
+    views?: number; // 浏览量
     createdAt: string;
     updatedAt?: string;
 }

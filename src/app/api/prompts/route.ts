@@ -43,6 +43,7 @@ export async function POST(request: Request) {
             content,
             uploader: 'InnerNetUser', // In a real app, this comes from auth session
             iconName: 'Sparkles',
+            views: 0, // 初始化浏览量
             createdAt: new Date().toISOString().split('T')[0]
         };
 

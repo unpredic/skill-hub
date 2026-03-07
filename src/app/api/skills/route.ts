@@ -52,7 +52,8 @@ export async function POST(request: Request) {
             targetApps,
             uploader: 'InnerNetUser', // In a real app, this comes from auth session
             iconName: 'Package', // Default icon
-            downloads: 0
+            downloads: 0,
+            views: 0 // 初始化浏览量
         };
 
         const stored = getStoredSkills();

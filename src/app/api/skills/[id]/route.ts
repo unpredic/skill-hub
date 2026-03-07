@@ -23,15 +23,28 @@ export async function GET(
     { params }: { params: { id: string } }
 ) {
     const { id } = params;
+    
+    // 检查是否需要增加浏览量（通过查询参数控制）
+    const url = new URL(request.url);
+    const incrementView = url.searchParams.get('incrementView') !== 'false';
 
     const stored = getStoredSkills();
-    const skill = stored.find(s => s.id === id);
+    const skillIndex = stored.findIndex(s => s.id === id);
 
-    if (!skill) {
+    if (skillIndex === -1) {
         return NextResponse.json({ error: 'Skill not found' }, { status: 404 });
     }
 
-    return NextResponse.json(skill);
+    // 只在需要时增加浏览量
+    if (incrementView) {
+        if (!stored[skillIndex].views) {
+            stored[skillIndex].views = 0;
+        }
+        stored[skillIndex].views += 1;
+        saveSkills(stored);
+    }
+
+    return NextResponse.json(stored[skillIndex]);
 }
 
 const saveSkills = (skills: Skill[]) => {
