@@ -8,6 +8,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import * as LucideIcons from 'lucide-react';
 import SkillDetailModal from '@/components/SkillDetailModal';
+import StatsBadge from '@/components/StatsBadge';
 
 export default function SkillDetailPage() {
     const params = useParams();
@@ -36,7 +37,7 @@ export default function SkillDetailPage() {
                 }
                 const data = await res.json();
                 setSkill(data);
-                
+
                 // 标记已经增加过浏览量
                 if (incrementView) {
                     hasIncrementedView.current = true;
@@ -172,12 +173,24 @@ export default function SkillDetailPage() {
                                 {skill.description}
                             </p>
 
-                            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-                                {skill.targetApps.map(app => (
-                                    <span key={app} className="px-3 py-1 bg-bg-200 dark:bg-zinc-800 text-text-100 rounded-lg text-[10px] font-black tracking-wider uppercase border border-bg-300/20">
-                                        {app}
-                                    </span>
-                                ))}
+                            <div className="flex flex-wrap items-center justify-center md:justify-start gap-5">
+                                {skill.views !== undefined && (
+                                    <div className="relative group/stat">
+                                        <div className="absolute -inset-4 bg-accent-200/10 blur-2xl rounded-full opacity-0 group-hover/stat:opacity-100 transition-opacity duration-700" />
+                                        <StatsBadge
+                                            icon="TrendingUp"
+                                            value={skill.views}
+                                            className="!py-2.5 !px-6 !bg-white/40 dark:!bg-white/5 !border-accent-200/30 !ring- ring-accent-200/5 shadow-xl"
+                                        />
+                                    </div>
+                                )}
+                                <div className="flex flex-wrap items-center gap-2">
+                                    {skill.targetApps.map(app => (
+                                        <span key={app} className="px-3 py-1 bg-bg-200 dark:bg-zinc-800 text-text-100 rounded-lg text-[10px] font-black tracking-wider uppercase border border-bg-300/20">
+                                            {app}
+                                        </span>
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     </div>

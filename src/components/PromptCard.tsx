@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import * as LucideIcons from 'lucide-react';
 import { PromptSkill } from '@/data/promptSkills';
+import StatsBadge from './StatsBadge';
 
 import Link from 'next/link';
 
@@ -24,17 +25,6 @@ export default function PromptCard({
     // 动态图标逻辑
     const IconComponent = (LucideIcons as unknown as Record<string, React.ElementType>)[prompt.iconName || 'MessageSquare'] || LucideIcons.MessageSquare;
 
-    // 格式化浏览量数字
-    const formatViews = (views: number): string => {
-        if (views >= 1000000) {
-            return (views / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
-        }
-        if (views >= 1000) {
-            return (views / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
-        }
-        return views.toString();
-    };
-
     const handleCopy = async (e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
@@ -55,12 +45,9 @@ export default function PromptCard({
                     : 'hover:shadow-[0_20px_40px_-12px_rgba(0,0,0,0.15)] hover:-translate-y-1.5 dark:hover:shadow-[0_20px_40px_-12px_rgba(255,255,255,0.05)]'
                 }`}
         >
-            <div className="absolute top-5 right-5 z-10 flex items-center gap-2">
+            <div className="absolute top-7 right-7 z-20">
                 {prompt.views !== undefined && (
-                    <div className="flex items-center gap-1.5 bg-accent-200/10 dark:bg-accent-200/20 backdrop-blur-sm px-2.5 py-1 rounded-xl border border-accent-200/20 shadow-sm">
-                        <LucideIcons.Eye size={13} className="text-accent-200" strokeWidth={2} />
-                        <span className="text-[12px] font-bold text-accent-200">{formatViews(prompt.views)}</span>
-                    </div>
+                    <StatsBadge icon="Eye" value={prompt.views} className="scale-90 group-hover:scale-100 transition-transform duration-500" />
                 )}
             </div>
 

@@ -4,6 +4,7 @@ import React from 'react';
 import * as LucideIcons from 'lucide-react';
 import Link from 'next/link';
 import { Skill } from '@/data/mockSkills';
+import StatsBadge from './StatsBadge';
 
 interface SkillCardProps {
     skill: Skill;
@@ -39,17 +40,6 @@ export default function SkillCard({
         ? ((LucideIcons as unknown) as Record<string, React.ElementType>)[finalIconName]
         : ((LucideIcons as unknown) as Record<string, React.ElementType>)[fallbackName] || LucideIcons.Package;
 
-    // 格式化浏览量数字
-    const formatViews = (views: number): string => {
-        if (views >= 1000000) {
-            return (views / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
-        }
-        if (views >= 1000) {
-            return (views / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
-        }
-        return views.toString();
-    };
-
     return (
         <div
             className={`flex flex-col h-full bg-bg-100/70 dark:bg-bg-100/10 backdrop-blur-xl rounded-[2rem] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-500 group overflow-hidden relative ${isSelectionMode ? 'cursor-pointer' : ''
@@ -60,9 +50,8 @@ export default function SkillCard({
         >
             {/* 浏览量显示 - 右上角 */}
             {skill.views !== undefined && (
-                <div className="absolute top-5 right-5 z-10 flex items-center gap-1.5 bg-accent-200/10 dark:bg-accent-200/20 backdrop-blur-sm px-2.5 py-1 rounded-xl border border-accent-200/20 shadow-sm">
-                    <LucideIcons.Eye size={13} className="text-accent-200" strokeWidth={2} />
-                    <span className="text-[12px] font-bold text-accent-200">{formatViews(skill.views)}</span>
+                <div className="absolute top-7 right-7 z-20">
+                    <StatsBadge icon="Eye" value={skill.views} className="scale-90 group-hover:scale-100 transition-transform duration-500" />
                 </div>
             )}
 

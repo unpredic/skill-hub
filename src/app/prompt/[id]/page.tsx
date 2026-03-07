@@ -7,6 +7,7 @@ import { ArrowLeft, Copy, Check, Loader2, Trash2, Edit3, MessageSquare, Quote } 
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import * as LucideIcons from 'lucide-react';
+import StatsBadge from '@/components/StatsBadge';
 
 export default function PromptDetailPage() {
     const params = useParams();
@@ -298,11 +299,23 @@ export default function PromptDetailPage() {
                                 </div>
                             ) : (
                                 <>
-                                    {prompt.tag && (
-                                        <div className="flex items-center justify-center md:justify-start gap-2 mb-2">
-                                            <div className="flex items-center gap-1.5 px-3 py-1 bg-bg-200/50 dark:bg-bg-300/30 text-text-200 text-xs font-bold rounded-lg border border-bg-300/50 shadow-sm">
-                                                {prompt.tag}
-                                            </div>
+                                    {(prompt.tag || prompt.views !== undefined) && (
+                                        <div className="flex items-center justify-center md:justify-start gap-5 mb-5">
+                                            {prompt.tag && (
+                                                <div className="flex items-center gap-1.5 px-4 py-2 bg-bg-200/50 dark:bg-bg-300/30 text-text-200 text-xs font-black rounded-full border border-bg-300/50 shadow-sm tracking-widest uppercase">
+                                                    {prompt.tag}
+                                                </div>
+                                            )}
+                                            {prompt.views !== undefined && (
+                                                <div className="relative group/stat">
+                                                    <div className="absolute -inset-4 bg-accent-200/10 blur-2xl rounded-full opacity-0 group-hover/stat:opacity-100 transition-opacity duration-700" />
+                                                    <StatsBadge
+                                                        icon="TrendingUp"
+                                                        value={prompt.views}
+                                                        className="!py-2.5 !px-6 !bg-white/40 dark:!bg-white/5 !border-accent-200/30 !ring- ring-accent-200/5 shadow-xl"
+                                                    />
+                                                </div>
+                                            )}
                                         </div>
                                     )}
                                     <h1 className="text-2xl md:text-3xl font-black text-text-100 mb-1.5 tracking-tighter leading-tight flex items-center gap-3">
