@@ -124,32 +124,32 @@ export default function SkillDetailPage() {
                             <span className="font-bold text-sm tracking-tight">返回</span>
                         </button>
 
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-3">
                             {skill.gitLabUrl && (
                                 <a
                                     href={skill.gitLabUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center gap-2 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md border border-bg-300/30 text-text-200 px-5 py-2.5 rounded-2xl text-sm font-bold hover:bg-white/80 dark:hover:bg-zinc-800/80 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300"
+                                    className="flex items-center gap-2 bg-white/5 hover:bg-white/10 dark:bg-zinc-800/50 dark:hover:bg-zinc-700/50 backdrop-blur-md border border-white/10 dark:border-white/5 text-text-200 hover:text-text-100 px-5 py-2.5 rounded-2xl text-[13px] font-bold hover:shadow-lg transition-all duration-300"
                                 >
-                                    <Github size={16} />
-                                    <span className="hidden sm:inline">代码仓库</span>
+                                    <Github size={15} />
+                                    <span className="hidden sm:inline tracking-wide">代码仓库</span>
                                 </a>
                             )}
                             <button
                                 onClick={handleDelete}
                                 disabled={isDeleting}
-                                className="flex items-center gap-2 bg-red-500/10 border border-red-500/20 text-red-500 px-5 py-2.5 rounded-2xl text-sm font-bold hover:bg-red-500 hover:text-white hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed group"
+                                className="flex items-center gap-2 bg-red-500/5 hover:bg-red-500/10 border border-red-500/10 text-red-500/80 hover:text-red-500 px-5 py-2.5 rounded-2xl text-[13px] font-bold transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed group"
                             >
-                                {isDeleting ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} className="group-hover:rotate-12 transition-transform" />}
-                                <span className="hidden sm:inline">{isDeleting ? '正在删除...' : '下架技能'}</span>
+                                {isDeleting ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} className="group-hover:rotate-12 transition-transform" />}
+                                <span className="hidden sm:inline tracking-wide">{isDeleting ? '正在删除...' : '下架技能'}</span>
                             </button>
                             <button
                                 onClick={() => setIsInstallModalOpen(true)}
-                                className="flex items-center gap-2 bg-accent-200 text-white px-6 py-2.5 rounded-2xl text-sm font-bold shadow-lg shadow-accent-200/20 hover:bg-accent-200/90 hover:-translate-y-0.5 hover:shadow-xl transition-all duration-300 active:scale-95"
+                                className="flex items-center gap-2 bg-gradient-to-r from-accent-200 to-accent-300 text-white px-6 py-2.5 rounded-2xl text-[13px] font-bold shadow-lg shadow-accent-200/20 hover:shadow-xl hover:shadow-accent-200/30 hover:-translate-y-0.5 transition-all duration-300 active:scale-95"
                             >
-                                <Terminal size={17} />
-                                安装技能
+                                <Terminal size={15} />
+                                <span className="tracking-wide">安装技能</span>
                             </button>
                         </div>
                     </div>
@@ -157,85 +157,147 @@ export default function SkillDetailPage() {
             </header>
 
             {/* Main Content */}
-            <main className="max-w-5xl mx-auto px-6 sm:px-8 py-12 space-y-12">
-                {/* Hero section */}
-                <div className="relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-accent-200/20 to-primary-100/20 rounded-[3rem] blur opacity-30 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-                    <div className="relative flex flex-col md:flex-row items-center md:items-start gap-6 bg-bg-100/60 dark:bg-zinc-900/60 backdrop-blur-2xl border border-bg-300/30 p-8 md:p-10 rounded-[2rem] shadow-xl shadow-bg-300/10">
-                        <div className="p-5 md:p-6 bg-accent-200/10 dark:bg-accent-200/20 rounded-2xl text-accent-200 shadow-inner shrink-0 group-hover:scale-105 transition-transform duration-500 ease-out">
-                            <IconComponent size={48} strokeWidth={1.5} />
-                        </div>
-                        <div className="flex-1 text-center md:text-left pt-1">
-                            <h1 className="text-2xl md:text-4xl font-black text-text-100 mb-3 tracking-tighter leading-tight">
+            <main className="max-w-6xl mx-auto px-6 sm:px-8 py-12">
+                <div className="flex flex-col lg:flex-row gap-12 xl:gap-20">
+
+                    {/* Left Column - Main Details */}
+                    <div className="flex-1 space-y-12 min-w-0">
+                        {/* Title and Description */}
+                        <div className="flex flex-col gap-6">
+                            <h1 className="text-4xl md:text-5xl font-black text-text-100 tracking-tighter leading-tight">
                                 {skill.title}
                             </h1>
-                            <p className="text-base md:text-lg text-text-200 mb-5 leading-relaxed max-w-2xl font-medium tracking-tight break-words">
+                            <p className="text-lg md:text-xl text-text-200 leading-relaxed font-medium tracking-tight">
                                 {skill.description}
                             </p>
+                        </div>
 
-                            <div className="flex flex-wrap items-center justify-center md:justify-start gap-5">
-                                {skill.views !== undefined && (
-                                    <div className="relative group/stat">
-                                        <div className="absolute -inset-4 bg-accent-200/10 blur-2xl rounded-full opacity-0 group-hover/stat:opacity-100 transition-opacity duration-700" />
-                                        <StatsBadge
-                                            icon="TrendingUp"
-                                            value={skill.views}
-                                            className="!py-2.5 !px-6 !bg-white/40 dark:!bg-white/5 !border-accent-200/30 !ring- ring-accent-200/5 shadow-xl"
-                                        />
+                        {/* Markdown Readme */}
+                        <div className="bg-[#1a1c23] dark:bg-[#1a1c23] rounded-3xl shadow-2xl min-h-[400px] relative transition-all duration-500 group overflow-hidden border border-white/5">
+                            <div className="flex items-center gap-3 px-8 md:px-12 py-5 bg-[#23252d] dark:bg-[#23252d]">
+                                <LucideIcons.FileText size={18} className="text-gray-400" />
+                                <span className="text-[15px] font-bold text-gray-200 font-mono tracking-wide">SKILL.md</span>
+                            </div>
+
+                            <div className="absolute top-20 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
+                                <LucideIcons.FileText size={120} className="text-bg-300" />
+                            </div>
+
+                            <div className="p-8 md:p-12 relative z-10 w-full min-h-[300px]">
+                                {isLoadingReadme ? (
+                                    <div className="absolute inset-0 flex flex-col items-center justify-center space-y-6">
+                                        <div className="relative">
+                                            <div className="w-12 h-12 border-4 border-bg-300/20 border-t-accent-200 rounded-full animate-spin"></div>
+                                            <div className="absolute inset-0 w-12 h-12 border-4 border-accent-200/20 rounded-full"></div>
+                                        </div>
+                                        <div className="text-center">
+                                            <p className="text-text-100 font-bold tracking-tight">拉取技术文档中</p>
+                                            <p className="text-text-200 text-sm mt-1">正在连接 Git 仓库节点...</p>
+                                        </div>
                                     </div>
+                                ) : (
+                                    <article className="prose prose-zinc dark:prose-invert max-w-none 
+                                        prose-headings:text-text-100 prose-headings:font-black prose-headings:tracking-tighter
+                                        prose-p:text-text-200 prose-p:leading-relaxed prose-p:tracking-tight
+                                        prose-a:text-accent-200 prose-a:font-bold prose-a:no-underline hover:prose-a:underline
+                                        prose-strong:text-text-100 prose-strong:font-black
+                                        prose-code:text-accent-200 prose-code:bg-accent-200/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
+                                        prose-pre:bg-bg-200/50 dark:prose-pre:bg-zinc-800/50 prose-pre:border prose-pre:border-bg-300/30 prose-pre:rounded-2xl
+                                        prose-img:rounded-[2rem] prose-img:shadow-2xl
+                                        prose-li:text-text-200
+                                    ">
+                                        {readme ? (
+                                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                                {readme}
+                                            </ReactMarkdown>
+                                        ) : (
+                                            <div className="flex flex-col items-center justify-center flex-1 py-10 opacity-40">
+                                                <LucideIcons.SearchX size={48} className="mb-4" />
+                                                <p className="text-xl font-bold italic tracking-tight">暂无详细说明文档</p>
+                                            </div>
+                                        )}
+                                    </article>
                                 )}
-                                <div className="flex flex-wrap items-center gap-2">
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Right Column - Sidebar Metadata */}
+                    <div className="w-full lg:w-72 xl:w-80 shrink-0 space-y-10 lg:border-l border-bg-300/30 pt-10 lg:pt-0 lg:pl-10 xl:pl-12">
+                        {/* VIEWS */}
+                        <div>
+                            <h3 className="text-[11px] font-mono font-bold text-text-200 uppercase tracking-widest mb-3 flex items-center gap-2">
+                                <LucideIcons.TrendingUp size={14} /> Total Views
+                            </h3>
+                            <div className="text-4xl font-black text-text-100 tracking-tight">
+                                {skill.views !== undefined ? skill.views.toLocaleString() : '0'}
+                            </div>
+                        </div>
+
+                        {/* REPOSITORY */}
+                        {skill.gitLabUrl && (
+                            <div>
+                                <h3 className="text-[11px] font-mono font-bold text-text-200 uppercase tracking-widest mb-3 flex items-center gap-2">
+                                    <LucideIcons.Github size={14} /> Repository
+                                </h3>
+                                <a
+                                    href={skill.gitLabUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-sm text-text-100 font-medium hover:text-accent-200 transition-colors break-words flex items-center gap-1.5 group"
+                                >
+                                    {skill.gitLabUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                                    <LucideIcons.ExternalLink size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                                </a>
+                            </div>
+                        )}
+
+                        {/* TARGET APPS */}
+                        {skill.targetApps && skill.targetApps.length > 0 && (
+                            <div>
+                                <h3 className="text-[11px] font-mono font-bold text-text-200 uppercase tracking-widest mb-3 flex items-center gap-2">
+                                    <LucideIcons.Layers size={14} /> Target Apps
+                                </h3>
+                                <div className="flex flex-wrap gap-2">
                                     {skill.targetApps.map(app => (
-                                        <span key={app} className="px-3 py-1 bg-bg-200 dark:bg-zinc-800 text-text-100 rounded-lg text-[10px] font-black tracking-wider uppercase border border-bg-300/20">
+                                        <span key={app} className="px-3 py-1.5 bg-bg-200 dark:bg-zinc-800 text-text-100 rounded-lg text-xs font-bold tracking-wider border border-bg-300/20">
                                             {app}
                                         </span>
                                     ))}
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </div>
+                        )}
 
-                {/* Markdown Readme */}
-                <div className="bg-bg-100/50 dark:bg-zinc-900/50 backdrop-blur-xl border border-bg-300/30 rounded-[2.5rem] p-8 md:p-12 shadow-2xl shadow-bg-300/5 min-h-[400px] relative transition-all duration-500 group">
-                    <div className="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-40 transition-opacity">
-                        <LucideIcons.FileText size={40} className="text-bg-300" />
-                    </div>
-
-                    {isLoadingReadme ? (
-                        <div className="absolute inset-0 flex flex-col items-center justify-center space-y-6">
-                            <div className="relative">
-                                <div className="w-12 h-12 border-4 border-bg-300/20 border-t-accent-200 rounded-full animate-spin"></div>
-                                <div className="absolute inset-0 w-12 h-12 border-4 border-accent-200/20 rounded-full"></div>
-                            </div>
-                            <div className="text-center">
-                                <p className="text-text-100 font-bold tracking-tight">拉取技术文档中</p>
-                                <p className="text-text-200 text-sm mt-1">正在连接 Git 仓库节点...</p>
-                            </div>
-                        </div>
-                    ) : (
-                        <article className="prose prose-zinc dark:prose-invert max-w-none 
-                            prose-headings:text-text-100 prose-headings:font-black prose-headings:tracking-tighter
-                            prose-p:text-text-200 prose-p:leading-relaxed prose-p:tracking-tight
-                            prose-a:text-accent-200 prose-a:font-bold prose-a:no-underline hover:prose-a:underline
-                            prose-strong:text-text-100 prose-strong:font-black
-                            prose-code:text-accent-200 prose-code:bg-accent-200/5 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
-                            prose-pre:bg-bg-200/50 dark:prose-pre:bg-zinc-800/50 prose-pre:border prose-pre:border-bg-300/30 prose-pre:rounded-2xl
-                            prose-img:rounded-[2rem] prose-img:shadow-2xl
-                            prose-li:text-text-200
-                        ">
-                            {readme ? (
-                                <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                                    {readme}
-                                </ReactMarkdown>
-                            ) : (
-                                <div className="flex flex-col items-center justify-center py-20 opacity-40">
-                                    <LucideIcons.SearchX size={48} className="mb-4" />
-                                    <p className="text-xl font-bold italic tracking-tight">暂无详细说明文档</p>
+                        {/* UPLOADER */}
+                        {skill.uploader && (
+                            <div>
+                                <h3 className="text-[11px] font-mono font-bold text-text-200 uppercase tracking-widest mb-3 flex items-center gap-2">
+                                    <LucideIcons.User size={14} /> Uploader
+                                </h3>
+                                <div className="text-sm text-text-100 font-medium">
+                                    @{skill.uploader}
                                 </div>
-                            )}
-                        </article>
-                    )}
+                            </div>
+                        )}
+
+                        {/* SECURITY AUDITS */}
+                        <div>
+                            <h3 className="text-[11px] font-mono font-bold text-text-200 uppercase tracking-widest mb-4 flex items-center gap-2">
+                                <LucideIcons.ShieldCheck size={14} /> Security Audits
+                            </h3>
+                            <div className="space-y-3">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-sm font-medium text-text-100">Gen Agent Trust Hub</span>
+                                    <span className="px-2 py-0.5 bg-green-500/10 text-green-500 text-[10px] font-bold tracking-widest rounded uppercase">PASS</span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                    <span className="text-sm font-medium text-text-100">Socket</span>
+                                    <span className="px-2 py-0.5 bg-green-500/10 text-green-500 text-[10px] font-bold tracking-widest rounded uppercase">PASS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </main>
 

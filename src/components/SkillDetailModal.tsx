@@ -224,19 +224,21 @@ export default function SkillDetailModal({ skill, onClose }: SkillDetailModalPro
 
                         <div className="relative group">
                             <div className="absolute -inset-0.5 bg-gradient-to-r from-accent-200/30 to-accent-200/10 dark:from-accent-200/20 dark:to-bg-300/20 rounded-[2rem] opacity-0 group-hover:opacity-100 transition duration-700 blur-xl"></div>
-                            <div className="relative p-6 bg-bg-200/80 dark:bg-bg-300/20 backdrop-blur-md rounded-[1.75rem] overflow-hidden min-h-[110px] flex items-center shadow-inner">
-                                <pre className="w-full text-[14px] text-text-100 font-mono leading-relaxed whitespace-pre-wrap pr-14">
-                                    <code>{command}</code>
-                                </pre>
+                            <div className="relative px-5 py-4 bg-[#0a0a0a] rounded-xl flex items-center justify-between gap-4 border border-white/5">
+                                <div className="flex-1 overflow-x-auto pb-1">
+                                    <pre className="text-[13px] text-gray-300 font-mono leading-relaxed whitespace-pre">
+                                        <code><span className="text-gray-500 mr-2">$</span>{command}</code>
+                                    </pre>
+                                </div>
                                 <button
                                     onClick={handleCopy}
-                                    className={`absolute right-5 p-3.5 rounded-2xl transition-all duration-300 shadow-sm ${copied
-                                        ? 'bg-green-500/10 text-green-500'
-                                        : 'bg-white dark:bg-bg-300/50 hover:bg-accent-200 hover:text-white text-text-200 dark:text-text-100 hover:shadow-[0_8px_16px_-6px_rgba(255,140,66,0.5)]'
+                                    className={`shrink-0 p-1.5 transition-all duration-200 ${copied
+                                        ? 'text-green-500'
+                                        : 'text-gray-400 hover:text-gray-200'
                                         }`}
                                     title="Copy to clipboard"
                                 >
-                                    {copied ? <Check size={20} /> : <Copy size={20} />}
+                                    {copied ? <Check size={16} /> : <Copy size={16} />}
                                 </button>
                             </div>
                         </div>
