@@ -44,11 +44,11 @@ RUN chown nextjs:nodejs .next
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
-# Note: We don't copy skills.json here. It will be mounted via docker-compose at runtime.
-# But we need to make sure the process has write access to the app directory if it tries to write to ./skills.json
-# Actually, the user 'nextjs' needs permissions to write to skills.json if it exists.
-# We'll touch a dummy skills.json and set permissions so the volume mount works correctly or fallback works.
-RUN touch skills.json && chown nextjs:nodejs skills.json
+# Note: We don't copy skills.json or prompts.json here. They will be mounted via docker-compose at runtime.
+# But we need to make sure the process has write access to the app directory if it tries to write to them.
+# Actually, the user 'nextjs' needs permissions to write to skills.json and prompts.json if they exist.
+# We'll touch dummy skills.json and prompts.json and set permissions so the volume mount works correctly or fallback works.
+RUN touch skills.json prompts.json && chown nextjs:nodejs skills.json prompts.json
 
 # Create and set permissions for skills cache directory
 RUN mkdir -p .cloned_skills && chown nextjs:nodejs .cloned_skills

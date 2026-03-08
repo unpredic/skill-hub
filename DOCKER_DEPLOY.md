@@ -10,7 +10,7 @@
 2.  **网络要求**：
     *   能够访问企业内部 GitLab 实例（用于自动抓取 README 和批量导入技能）。
 3.  **准备数据文件**：
-    *   在部署目录下创建一个初始的 `skills.json`（如果没有的话），内容如下：
+    *   在部署目录下创建一个初始的 `skills.json` 和 `prompts.json`（如果没有的话），内容均为：
         ```json
         []
         ```
@@ -39,7 +39,7 @@ docker save -o inner-skill-hub.tar inner-skill-hub:latest
 将以下文件通过 U 盘或其他方式拷贝到内网服务器的同一目录下：
 *   `inner-skill-hub.tar` (镜像包)
 *   `docker-compose.yml` (编排文件)
-*   `skills.json` (初始数据)
+*   `skills.json` 与 `prompts.json` (初始数据)
 *   `.env` (环境变量配置)
 
 #### 3. 在内网服务器上加载与启动
@@ -61,6 +61,7 @@ docker load -i inner-skill-hub.tar
 >       - "3000:3000"
 >     volumes:
 >       - ./skills.json:/app/skills.json
+>       - ./prompts.json:/app/prompts.json
 >     environment:
 >       - NODE_ENV=production
 >       - GITLAB_PRIVATE_TOKEN=${GITLAB_PRIVATE_TOKEN:-}
@@ -80,8 +81,8 @@ docker-compose up -d
 *   默认映射宿主机的 `3000` 端口到容器的 `3000` 端口。如果您需要更改端口，请修改 `docker-compose.yml` 中的 `ports` 部分。
 
 ### 数据持久化
-*   系统使用 `volumes` 将宿主机的 `skills.json` 挂载到容器内的 `/app/skills.json`。
-*   **注意**：所有新增、删除或修改的技能信息都会直接写入该文件。请定期备份宿主机上的 `skills.json`。
+*   系统使用 `volumes` 将宿主机的 `skills.json` 和 `prompts.json` 挂载到容器内的 `/app/skills.json` 和 `/app/prompts.json`。
+*   **注意**：所有新增、删除或修改的技能及提示词信息都会直接写入相应的 JSON 文件。请定期备份宿主机上的 `skills.json` 和 `prompts.json`。
 
 ### GitLab 自动同步
 *   如果您配置了 `GITLAB_PRIVATE_TOKEN`，系统在渲染技能详情页时，会尝试异步拉取并缓存对应的 `README.md` 内容供用户查看。
@@ -89,8 +90,8 @@ docker-compose up -d
 
 ## 🛠️ 常见问题
 
-**Q: 容器启动失败，提示无法读取 skills.json？**
-A: 请确保宿主机上的 `skills.json` 文件具有写权限。如果是 root 用户创建的文件，可能需要执行 `chmod 666 skills.json`。
+**Q: 容器启动失败，提示无法读取 skills.json 或 prompts.json？**
+A: 请确保宿主机上的 `skills.json` 和 `prompts.json` 文件具有写权限。如果是 root 用户创建的文件，可能需要执行 `chmod 666 skills.json prompts.json`。
 
 **Q: 内网环境下无法解析 GitLab 域名？**
 A: 请检查宿主机的 `/etc/hosts` 或 DNS 配置，并确保 Docker 容器能够继承这些配置。

@@ -10,8 +10,9 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      # 将宿主机的技能数据挂载到容器内相同位置，防止重启导致数据丢失
+      # 将宿主机的技能和提示词数据挂载到容器内相同位置，防止重启导致数据丢失
       - ./skills.json:/app/skills.json
+      - ./prompts.json:/app/prompts.json
     environment:
       - NODE_ENV=production
       - GITLAB_PRIVATE_TOKEN=${GITLAB_PRIVATE_TOKEN:-}
