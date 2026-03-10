@@ -22,6 +22,29 @@ export default function PromptCard({
 }: PromptCardProps) {
     const [copied, setCopied] = useState(false);
 
+    const copyText = async (text: string) => {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return;
+        }
+
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        textArea.style.top = '0';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        const success = document.execCommand('copy');
+        document.body.removeChild(textArea);
+
+        if (!success) {
+            throw new Error('Fallback copy failed');
+        }
+    };
+
     // Dynamically load the Lucide icon based on name, or assign a deterministic random one
     const DEFAULT_ICONS = ['MessageSquare', 'Sparkles', 'Zap', 'Cpu', 'Layers', 'Boxes', 'Code', 'Terminal', 'Workflow', 'Braces', 'BoxSelect', 'Puzzle', 'Database', 'Globe', 'Layout', 'Settings', 'Shield', 'Smartphone', 'Wifi', 'Cloud', 'Activity', 'Aperture', 'Archive'];
 
@@ -45,7 +68,7 @@ export default function PromptCard({
         e.preventDefault();
         e.stopPropagation();
         try {
-            await navigator.clipboard.writeText(prompt.content);
+            await copyText(prompt.content);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch (err) {

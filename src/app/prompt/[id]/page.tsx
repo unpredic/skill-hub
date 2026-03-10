@@ -3,11 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import { notFound, useParams, useRouter, useSearchParams } from 'next/navigation';
 import { PromptSkill } from '@/data/promptSkills';
-import { ArrowLeft, Copy, Check, Loader2, Trash2, Edit3, MessageSquare, Quote } from 'lucide-react';
+import { ArrowLeft, Copy, Check, Loader2, Trash2, Edit3 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import * as LucideIcons from 'lucide-react';
-import StatsBadge from '@/components/StatsBadge';
 
 export default function PromptDetailPage() {
     const params = useParams();
@@ -28,6 +27,29 @@ export default function PromptDetailPage() {
     const [editTag, setEditTag] = useState('');
     const [isTagDropdownOpen, setIsTagDropdownOpen] = useState(false);
     const [availableTags, setAvailableTags] = useState<string[]>(['Rules', 'Workflows']);
+
+    const copyText = async (text: string) => {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return;
+        }
+
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        textArea.style.top = '0';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+
+        const success = document.execCommand('copy');
+        document.body.removeChild(textArea);
+
+        if (!success) {
+            throw new Error('Fallback copy failed');
+        }
+    };
 
     useEffect(() => {
         const fetchTags = async () => {
@@ -79,7 +101,7 @@ export default function PromptDetailPage() {
     const handleCopy = async () => {
         if (!prompt) return;
         try {
-            await navigator.clipboard.writeText(prompt.content);
+            await copyText(prompt.content);
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch (err) {
